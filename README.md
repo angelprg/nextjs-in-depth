@@ -51,6 +51,7 @@ The shop API runs next to it in Docker, together with its database. `compose.yam
 | `src/app/` | The pages of the shop. The folders become the addresses |
 | `src/app/globals.css` | The design tokens: colours and font |
 | `src/shared/` | Parts that belong to no single page, and the settings |
+| `src/shared/shop-api/get.ts` | Asks the shop API, and knows the type of each answer |
 | `src/shared/shop-api/openapi.json` | The contract: what the shop API offers |
 | `src/shared/shop-api/generated/` | Types made from the contract. Never edit them by hand |
 | `src/instrumentation.ts` | Runs once when the server starts, and checks the settings |
@@ -188,6 +189,7 @@ GitHub Actions runs the same checks, the tests and a build on every pull request
 |---|---|---|
 | [08: The shop API in Docker Compose](https://github.com/angelprg/nextjs-in-depth/pull/8) | `08-shop-api-in-compose` | Using another repository at a fixed commit, and creating sample data through its public API |
 | [09: Generated types](https://github.com/angelprg/nextjs-in-depth/pull/9) | `09-generated-types` | A contract between two projects, types generated from it, and a check that they still match |
+| [10: A generic get function](https://github.com/angelprg/nextjs-in-depth/pull/10) | `10-generic-get` | Generics, `keyof` and indexed access: the address decides the type of the answer |
 
 ## License
 
