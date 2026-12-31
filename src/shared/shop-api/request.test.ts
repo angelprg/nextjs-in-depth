@@ -112,3 +112,11 @@ it("sends the token of a user, and none without one", async () => {
   await request("GET /categories");
   expect(fetchMock.mock.lastCall?.[1]?.headers).toEqual({});
 });
+
+it("sends the headers of an endpoint, and leaves out what is missing", async () => {
+  await request("POST /orders", { headers: { "idempotency-key": "abc" } });
+  expect(fetchMock.mock.lastCall?.[1]?.headers).toEqual({ "idempotency-key": "abc" });
+
+  await request("POST /orders", { headers: { "idempotency-key": undefined } });
+  expect(fetchMock.mock.lastCall?.[1]?.headers).toEqual({});
+});
