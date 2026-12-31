@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { request } from "./request";
+import { ShopApiError } from "./result";
 
 vi.mock("server-only", () => ({}));
 
@@ -18,14 +19,17 @@ afterEach(() => {
   fetchMock.mockReset();
 });
 
+const problemAnswer = (status: number, body: object) =>
+  Response.json(body, { status, headers: { "Content-Type": "application/problem+json" } });
+
 const requestedAddress = () => (fetchMock.mock.lastCall?.[0] as URL).href;
 
 it("returns the answer", async () => {
   fetchMock.mockResolvedValue(Response.json([{ id: "1", name: "Shirts", slug: "shirts" }]));
 
-  const categories = await request("GET /categories");
+  const result = await request("GET /categories");
 
-  expect(categories.map((category) => category.slug)).toEqual(["shirts"]);
+  expect(result).toEqual({ ok: true, data: [{ id: "1", name: "Shirts", slug: "shirts" }] });
 });
 
 it("writes the query into the address, and leaves out what is missing", async () => {
@@ -52,7 +56,31 @@ it("sends a body as JSON", async () => {
   });
 });
 
-it("fails when the shop API reports an error", async () => {
-  fetchMock.mockResolvedValue(new Response(null, { status: 503 }));
-  await expect(request("GET /products")).rejects.toThrow("GET /products answered with 503");
+it("returns a refusal as a value", async () => {
+  const errors = [{ location: ["body", "email"], message: "is not an email address" }];
+  fetchMock.mockResolvedValue(problemAnswer(422, { detail: "Not valid", errors }));
+
+  const result = await request("POST /users", { body: { email: "ana", password: "" } });
+
+  expect(result).toEqual({
+    ok: false,
+    problem: {
+      kind: "invalid",
+      detail: "Not valid",
+      fields: [{ name: "email", message: "is not an email address" }],
+    },
+  });
+});
+
+it.each([
+  ["reports a broken server", () => problemAnswer(500, { detail: "Oops" })],
+  ["is answered by something else", () => new Response("<h1>Bad gateway</h1>", { status: 502 })],
+])("throws when the shop API %s", async (_, answer) => {
+  fetchMock.mockResolvedValue(answer());
+  await expect(request("GET /products")).rejects.toThrow(ShopApiError);
+});
+
+it("throws when the shop API cannot be reached", async () => {
+  fetchMock.mockRejectedValue(new TypeError("fetch failed"));
+  await expect(request("GET /products")).rejects.toThrow("did not reach the shop API");
 });

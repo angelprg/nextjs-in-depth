@@ -2,7 +2,7 @@
 
 All 85 planned steps of the tutorial, in the order they are merged. One step is one pull request. The [design document](docs/nextjs-storefront-tutorial-design.md) explains the decisions behind the plan.
 
-**Progress:** steps 01 to 07 have a pull request.
+**Progress:** steps 01 to 12 have a pull request.
 
 How to read the tables:
 

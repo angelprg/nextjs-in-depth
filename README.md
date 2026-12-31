@@ -51,7 +51,9 @@ The shop API runs next to it in Docker, together with its database. `compose.yam
 | `src/app/` | The pages of the shop. The folders become the addresses |
 | `src/app/globals.css` | The design tokens: colours and font |
 | `src/shared/` | Parts that belong to no single page, and the settings |
+| `src/shared/money.ts`, `src/shared/brand.ts` | Prices and ids that cannot be mixed up |
 | `src/shared/shop-api/request.ts` | Sends every request to the shop API, and knows the type of each answer |
+| `src/shared/shop-api/result.ts` | What a request returns: an answer or a problem |
 | `src/shared/shop-api/endpoints.ts` | The endpoints we use, and the types computed from them |
 | `src/shared/shop-api/openapi.json` | The contract: what the shop API offers |
 | `src/shared/shop-api/generated/` | Types made from the contract. Never edit them by hand |
@@ -192,6 +194,7 @@ GitHub Actions runs the same checks, the tests and a build on every pull request
 | [09: Generated types](https://github.com/angelprg/nextjs-in-depth/pull/9) | `09-generated-types` | A contract between two projects, types generated from it, and a check that they still match |
 | [10: A generic get function](https://github.com/angelprg/nextjs-in-depth/pull/10) | `10-generic-get` | Generics, `keyof` and indexed access: the address decides the type of the answer |
 | [11: Types that compute other types](https://github.com/angelprg/nextjs-in-depth/pull/11) | `11-types-that-compute` | Mapped, conditional and template literal types, `infer`, and tests for types |
+| [12: Types that prevent mistakes](https://github.com/angelprg/nextjs-in-depth/pull/12) | `12-types-that-prevent-mistakes` | Results instead of exceptions, exhaustive checks, and branded types for ids and money |
 
 ## License
 

@@ -1,6 +1,8 @@
 import "server-only";
 import { readSettings } from "../settings";
 import type { Endpoint, InputArguments, Output } from "./endpoints";
+import type { Problem as ProblemBody } from "./generated";
+import { type Result, ShopApiError, toProblem } from "./result";
 
 /** The parts of a request, as the code below sees them: it works with every endpoint. */
 interface AnyInput {
@@ -13,24 +15,40 @@ interface AnyInput {
  * Sends a request to the shop API. The endpoint decides which input is allowed, and the
  * type of the answer. TypeScript believes that type without a check, because the contract
  * promises it.
+ *
+ * A refusal is part of the result. If something is broken, it throws a ShopApiError.
  */
 export async function request<Name extends Endpoint>(
   endpoint: Name,
   ...[input]: InputArguments<Name>
-): Promise<Output<Name>> {
+): Promise<Result<Output<Name>>> {
   const [method = "GET", template = "/"] = endpoint.split(" ");
   const { path, query, body } = (input ?? {}) as AnyInput;
 
-  const response = await fetch(addressOf(template, path, query), {
-    method,
-    headers: body === undefined ? {} : { "Content-Type": "application/json" },
-    body: JSON.stringify(body),
-  });
-  if (!response.ok) {
-    throw new Error(`${endpoint} answered with ${String(response.status)}`);
+  let response: Response;
+  try {
+    response = await fetch(addressOf(template, path, query), {
+      method,
+      headers: body === undefined ? {} : { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+  } catch (cause) {
+    throw new ShopApiError(`${endpoint} did not reach the shop API`, { cause });
   }
-  // 204 means success without a body.
-  return (response.status === 204 ? undefined : await response.json()) as Output<Name>;
+
+  if (response.ok) {
+    // 204 means success without a body.
+    const data: unknown = response.status === 204 ? undefined : await response.json();
+    return { ok: true, data: data as Output<Name> };
+  }
+
+  // Something between us and the shop API may answer as well, with a page of its own.
+  const isProblem = response.headers.get("Content-Type")?.startsWith("application/problem+json");
+  const problem = isProblem
+    ? toProblem(response.status, response.headers, (await response.json()) as ProblemBody)
+    : undefined;
+  if (!problem) throw new ShopApiError(`${endpoint} answered with ${String(response.status)}`);
+  return { ok: false, problem };
 }
 
 function addressOf(template: string, path: AnyInput["path"] = {}, query: AnyInput["query"] = {}) {
