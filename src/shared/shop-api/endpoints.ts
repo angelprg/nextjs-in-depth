@@ -1,6 +1,8 @@
 import type {
   ListCategoriesData,
   ListCategoriesResponses,
+  ListImagesData,
+  ListImagesResponses,
   ListProductsData,
   ListProductsResponses,
   ReadAvailabilityData,
@@ -24,6 +26,7 @@ export interface Endpoints {
     output: ReadProductBySlugResponses;
   };
   "GET /products/search": { input: SearchProductsData; output: SearchProductsResponses };
+  "GET /products/{product_id}/images": { input: ListImagesData; output: ListImagesResponses };
   "GET /products/{product_id}": { input: ReadProductData; output: ReadProductResponses };
   "GET /stock": { input: ReadAvailabilityData; output: ReadAvailabilityResponses };
   "POST /users": { input: RegisterData; output: RegisterResponses };
