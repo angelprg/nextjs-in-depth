@@ -10,6 +10,7 @@
   --color-muted: #5c5c57;
   --color-line: #e2e2dc;
   --color-accent: #0f6b4f;
+  --color-danger: #b3261e;
 
   /* The font of the visitor's system. It looks familiar and needs no download. */
   --font-sans: system-ui, sans-serif;

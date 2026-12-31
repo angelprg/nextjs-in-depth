@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Suspense, use, useDeferredValue, useState } from "react";
 import { FailureBoundary } from "@/shared/failure";
+import { TextField } from "@/shared/ui/field";
 import type { SearchHit } from "./search";
 
 export function ProductSearch() {
@@ -12,17 +13,15 @@ export function ProductSearch() {
 
   return (
     <>
-      <label>
-        Search for products
-        <input
-          type="search"
-          value={words}
-          onChange={(event) => {
-            setWords(event.target.value);
-          }}
-          className="mt-1 mb-8 block h-11 w-full rounded border border-muted bg-surface px-3"
-        />
-      </label>
+      <TextField
+        label="Search for products"
+        type="search"
+        value={words}
+        onChange={(event) => {
+          setWords(event.target.value);
+        }}
+        className="mb-8"
+      />
       <FailureBoundary title="The search does not work at the moment.">
         <Suspense fallback={<p role="status">Searching</p>}>
           <div className={words === shownWords ? "" : "opacity-50 transition-opacity"}>
