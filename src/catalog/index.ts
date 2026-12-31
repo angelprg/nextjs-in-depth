@@ -8,7 +8,7 @@ export { ProductDetails } from "./product-details";
 export { ProductGridSkeleton } from "./product-grid-skeleton";
 export { ProductList } from "./product-list";
 export { ProductSearch } from "./product-search";
-export { findProduct } from "./products";
+export { findProduct, listProducts } from "./products";
 export { QuickSearch } from "./quick-search";
 export { searchProducts } from "./search";
 export { SizeFinder } from "./size-guide/size-finder";
