@@ -269,6 +269,7 @@ GitHub Actions runs the same checks and the tests on every pull request. A secon
 | [47: Safe cart merge](https://github.com/angelprg/nextjs-in-depth/pull/47) | `47-safe-cart-merge` | Making a change safe to repeat |
 | [48: Checkout state machine](https://github.com/angelprg/nextjs-in-depth/pull/48) | `48-checkout-state-machine` | A reducer with states that exclude each other |
 | [49: Order sent twice](https://github.com/angelprg/nextjs-in-depth/pull/49) | `49-order-sent-twice` | **Problem:** a lost answer leads to a second order |
+| [50: Idempotent checkout](https://github.com/angelprg/nextjs-in-depth/pull/50) | `50-idempotent-checkout` | `Idempotency-Key` from the browser to the shop API |
 
 ## License
 
