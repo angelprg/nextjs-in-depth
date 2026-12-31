@@ -236,6 +236,7 @@ GitHub Actions runs the same checks and the tests on every pull request. A secon
 | Pull request | Branch | What it teaches |
 |---|---|---|
 | [26: Button and links](https://github.com/angelprg/nextjs-in-depth/pull/26) | `26-button-and-links` | Props of real elements, `ref` as a prop, and a component that can take several forms |
+| [27: Form fields](https://github.com/angelprg/nextjs-in-depth/pull/27) | `27-form-fields` | Controlled and uncontrolled fields, `useId`, and errors that everybody notices |
 
 ## License
 
