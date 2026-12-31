@@ -228,6 +228,7 @@ GitHub Actions runs the same checks and the tests on every pull request. A secon
 | [22: Search while typing](https://github.com/angelprg/nextjs-in-depth/pull/22) | `22-search-while-typing` | **Problem:** an old answer replaces a new one |
 | [23: Transitions](https://github.com/angelprg/nextjs-in-depth/pull/23) | `23-transitions` | `useDeferredValue`, `useTransition`, and `use` |
 | [24: One request per image](https://github.com/angelprg/nextjs-in-depth/pull/24) | `24-one-request-per-image` | **Problem:** each card of a list costs a request |
+| [25: Product images](https://github.com/angelprg/nextjs-in-depth/pull/25) | `25-product-images` | `next/image`, `sizes`, and a server that must not load everything |
 
 ## License
 
