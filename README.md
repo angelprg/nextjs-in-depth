@@ -239,6 +239,7 @@ GitHub Actions runs the same checks and the tests on every pull request. A secon
 | [27: Form fields](https://github.com/angelprg/nextjs-in-depth/pull/27) | `27-form-fields` | Controlled and uncontrolled fields, `useId`, and errors that everybody notices |
 | [28: Dialog](https://github.com/angelprg/nextjs-in-depth/pull/28) | `28-dialog` | Refs, effects with a cleanup, and the native `dialog` |
 | [29: Compound components](https://github.com/angelprg/nextjs-in-depth/pull/29) | `29-compound-components` | Components that share a context, a roving tabindex, and `Activity` |
+| [30: Headless hooks](https://github.com/angelprg/nextjs-in-depth/pull/30) | `30-headless-hooks` | Hooks that only contain behaviour, and when to take a library |
 
 ## License
 
