@@ -1,15 +1,22 @@
 "use client";
 
-import { useState } from "react";
+import { type ReactNode, useState } from "react";
 import { formatPrice } from "@/shared/money";
 import { Button } from "@/shared/ui/button";
 import { Dialog } from "@/shared/ui/dialog";
+import { ChosenVariant } from "./chosen-variant";
 import { priceRange } from "./price-range";
 import { SizeFinder } from "./size-guide/size-finder";
 import { sizes } from "./size-guide/sizes";
 import type { VariantOption } from "./variant-options";
 
-export function VariantPicker({ options }: { options: VariantOption[] }) {
+interface Props {
+  options: VariantOption[];
+  /** Can ask for the chosen variant with `useChosenVariant`. */
+  children?: ReactNode;
+}
+
+export function VariantPicker({ options, children }: Props) {
   // Only what the visitor has chosen is state.
   const [colour, setColour] = useState(options[0]?.colour);
   const [size, setSize] = useState<string>();
@@ -61,6 +68,7 @@ export function VariantPicker({ options }: { options: VariantOption[] }) {
           }}
         />
       </Dialog>
+      <ChosenVariant value={chosen}>{children}</ChosenVariant>
     </div>
   );
 }

@@ -7,7 +7,7 @@
 const MODULES = {
   catalog: [],
   session: [],
-  cart: ["session"],
+  cart: ["catalog", "session"],
 };
 
 const names = Object.keys(MODULES);
@@ -22,12 +22,12 @@ const names = Object.keys(MODULES);
 function rules(closed, unknown) {
   const patterns = [
     ...closed.map((name) => ({
-      // `@/cart/totals` or `../cart/totals`
-      regex: `^(@|[./]*)/${name}/`,
-      message: "This is the inside of another module. Use what its index.ts exports.",
+      // `@/cart/totals` or `../cart/totals`, but not `@/cart/client`
+      regex: `^(@|[./]*)/${name}/(?!client$)`,
+      message: "This is the inside of another module. Use its index.ts or its client.ts.",
     })),
     ...unknown.map((name) => ({
-      regex: `^(@|[./]*)/${name}$`,
+      regex: `^(@|[./]*)/${name}(/client)?$`,
       message: "This module must not know the other one. See boundaries.mjs.",
     })),
   ];
