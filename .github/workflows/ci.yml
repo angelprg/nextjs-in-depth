@@ -51,9 +51,16 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .node-version
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
 
       - run: pnpm api:up
       - run: pnpm api:sample-data
+
+      # Creates the contract and the types again. A difference means that the files in the
+      # repository do not belong to the commit in compose.yaml.
+      - run: pnpm api:contract && pnpm api:types
+      - run: git diff --exit-code
 
       # Shows why something did not start. Otherwise the logs are lost with the machine.
       - if: failure()
