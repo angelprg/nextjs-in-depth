@@ -39,7 +39,6 @@ jobs:
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm test
-      - run: pnpm build
 
   # The shop API from its own repository, at the commit in compose.yaml.
   shop-api:
@@ -61,6 +60,10 @@ jobs:
       # repository do not belong to the commit in compose.yaml.
       - run: pnpm api:contract && pnpm api:types
       - run: git diff --exit-code
+
+      # The build asks the shop API for the products, so it belongs into this job.
+      - run: cp .env.example .env.local
+      - run: pnpm build
 
       # Shows why something did not start. Otherwise the logs are lost with the machine.
       - if: failure()
