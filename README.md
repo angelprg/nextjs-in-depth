@@ -225,6 +225,7 @@ GitHub Actions runs the same checks and the tests on every pull request. A secon
 | [19: Product page](https://github.com/angelprg/nextjs-in-depth/pull/19) | `19-product-page` | Dynamic routes, metadata, and why the status is 200 |
 | [20: Variant picker](https://github.com/angelprg/nextjs-in-depth/pull/20) | `20-variant-picker` | State and derived values, and why no effect is needed |
 | [21: Filters in the address](https://github.com/angelprg/nextjs-in-depth/pull/21) | `21-filters-in-the-url` | The address as state, and input that nobody can trust |
+| [22: Search while typing](https://github.com/angelprg/nextjs-in-depth/pull/22) | `22-search-while-typing` | **Problem:** an old answer replaces a new one |
 
 ## License
 
