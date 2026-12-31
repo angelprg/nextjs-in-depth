@@ -4,7 +4,7 @@
 
 This repository builds the storefront of an online clothing shop from an empty folder and explains every step. It is a tutorial first and a product second: the code is written the way a production project of this size would be, but clarity for the reader wins over speed and number of features.
 
-It is the second half of a pair. The shop itself, with its catalog, stock, carts and orders, is the API built in [FastAPI in depth](https://github.com/angelprg/fast-api-in-depth). This project will give it a face: pages where customers browse and order, and a staff area where the shop is run. You can follow it without having read the first one.
+It is the second half of a pair. The shop itself, with its catalog, stock, carts and orders, is the API built in [FastAPI in depth](https://github.com/angelprg/fast-api-in-depth). This project gives it a face: pages where customers browse and order. A staff area, where the shop is run, will follow. You can follow it without having read the first one.
 
 You read the tutorial through its **pull requests**. Each one adds a single concept, and its description explains the theory, the code and the alternatives.
 
@@ -44,6 +44,8 @@ The pull requests of a topic are stacked: each one starts from the branch before
 
 The project is one Next.js application. A Node.js process, called the Next.js server in this tutorial, turns the components in `src/app` into HTML. The pages share one layout: the home page with the newest products, all products, a page for each product, a search, and a size guide. Whatever is the same for everybody is rendered during the build and sent at once. The products come from the shop API for each request, and are streamed into the page when they are ready. The filters of the product list are part of its address. Only the size finder, the search and the choice of a variant also run in the browser; everything else arrives there as finished HTML. If the shop API does not answer, only the parts that need it are replaced by a message. The server refuses to start if a setting is missing or wrong.
 
+Customers can register, log in, fill a cart, order, and follow their orders. The browser only gets a cookie with a random number. The tokens for the shop API stay on the server, encrypted in Redis, and are renewed there. Visitors can fill a cart before they log in. It is kept in a cookie, and moves into their account at the login. An order carries a key, so that sending it again after a lost answer does not order twice.
+
 The shop API runs next to it in Docker, together with its database. `compose.yaml` takes it from its own repository, at a fixed commit. Its description of itself is saved here as a contract, and the TypeScript types are generated from that. CI fails if the three no longer belong together.
 
 | Path | Purpose |
@@ -52,6 +54,10 @@ The shop API runs next to it in Docker, together with its database. `compose.yam
 | `src/app/globals.css` | The design tokens: colours and font |
 | `src/app/api/` | Addresses for our own scripts in the browser, which cannot reach the shop API |
 | `src/catalog/` | Everything about products |
+| `src/session/` | Accounts, login and logout, and requests to the shop API as a customer |
+| `src/cart/` | The cart of a customer, and the cart of a visitor |
+| `src/orders/` | The checkout, and the orders of a customer |
+| `boundaries.mjs` | Which of these modules may use which |
 | `src/shared/` | Parts that belong to no single page, and the settings |
 | `src/shared/ui/` | Our own components, such as buttons. They know nothing about a shop |
 | `src/shared/money.ts`, `src/shared/brand.ts` | Prices and ids that cannot be mixed up |
