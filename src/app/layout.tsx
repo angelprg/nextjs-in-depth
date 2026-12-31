@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
 import { Suspense } from "react";
-import { QuickSearch } from "@/catalog/quick-search";
-import { AccountLinks } from "@/session/account-links";
+import { QuickSearch } from "@/catalog";
+import { AccountLinks } from "@/session";
 import { SiteFooter } from "@/shared/site-footer";
 import { SiteHeader } from "@/shared/site-header";
 import { THEME_SCRIPT } from "@/shared/theme/theme-script";

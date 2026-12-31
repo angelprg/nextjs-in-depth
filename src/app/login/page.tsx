@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { LoginForm } from "@/session/login-form";
+import { LoginForm } from "@/session";
 
 export const metadata: Metadata = { title: "Log in" };
 

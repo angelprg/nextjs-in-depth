@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { Photo } from "@/catalog/photo";
-import { findProduct } from "@/catalog/products";
+import { findProduct, Photo } from "@/catalog";
 
 type Props = PageProps<"/products/[slug]/photos/[number]">;
 

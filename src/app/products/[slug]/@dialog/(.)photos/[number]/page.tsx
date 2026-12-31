@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { Photo } from "@/catalog/photo";
+import { Photo } from "@/catalog";
 import { RouteDialog } from "@/shared/ui/route-dialog";
 
 /** Takes the place of the page `photos/[number]` if the visitor comes from the product. */

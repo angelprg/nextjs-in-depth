@@ -1,5 +1,5 @@
 import type { NextRequest } from "next/server";
-import { searchProducts } from "@/catalog/search";
+import { searchProducts } from "@/catalog";
 
 /** For scripts in the browser, which cannot reach the shop API. */
 export async function GET(request: NextRequest) {

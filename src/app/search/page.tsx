@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ProductSearch } from "@/catalog/product-search";
+import { ProductSearch } from "@/catalog";
 
 export const metadata: Metadata = { title: "Search" };
 
