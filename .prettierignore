@@ -1,5 +1,8 @@
 # Written by pnpm
 pnpm-lock.yaml
 
+# Written by `pnpm api:types`
+src/shared/shop-api/generated/
+
 # Texts. Prettier would align the tables, so that one longer cell changes every line.
 *.md
