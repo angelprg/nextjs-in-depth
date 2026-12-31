@@ -42,13 +42,15 @@ The pull requests of a topic are stacked: each one starts from the branch before
 
 ## Architecture
 
-The project is one Next.js application. A Node.js process, called the Next.js server in this tutorial, turns the components in `src/app` into HTML. There are two pages, the home page and a size guide, inside one shared layout. Only the size finder also runs in the browser; everything else arrives there as finished HTML.
+The project is one Next.js application. A Node.js process, called the Next.js server in this tutorial, turns the components in `src/app` into HTML. There are two pages, the home page and a size guide, inside one shared layout. Only the size finder also runs in the browser; everything else arrives there as finished HTML. The server refuses to start if a setting is missing or wrong.
 
 | Path | Purpose |
 |---|---|
 | `src/app/` | The pages of the shop. The folders become the addresses |
 | `src/app/globals.css` | The design tokens: colours and font |
-| `src/shared/` | Parts that belong to no single page |
+| `src/shared/` | Parts that belong to no single page, and the settings |
+| `src/instrumentation.ts` | Runs once when the server starts, and checks the settings |
+| `.env.example` | All settings, with values for a laptop |
 | `next.config.ts` | Settings of Next.js |
 | `tsconfig.json` | Settings of TypeScript |
 | `eslint.config.mjs` | The rules for finding likely mistakes |
@@ -75,6 +77,12 @@ Install the dependencies:
 
 ```bash
 pnpm install
+```
+
+Create your own settings from the example. Git ignores the copy:
+
+```bash
+cp .env.example .env.local
 ```
 
 Start the application. Changes appear in the browser as soon as you save a file:
