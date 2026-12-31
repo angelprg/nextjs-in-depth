@@ -68,6 +68,8 @@ The shop API runs next to it in Docker, together with its database. `compose.yam
 | `eslint.config.mjs` | The rules for finding likely mistakes |
 | `prettier.config.mjs` | The layout of the code |
 | `vitest.config.ts` | Settings of the tests, which are next to the code in files named `*.test.ts` or `*.test.tsx`. Tests of types run in `pnpm typecheck` |
+| `e2e/` | Tests that use the application in a real browser |
+| `playwright.config.ts` | Settings of these tests |
 | `.github/workflows/ci.yml` | The checks GitHub runs on every pull request |
 | `package.json` | Dependencies and the commands to work with the project |
 | `pnpm-lock.yaml` | The exact version of every dependency |
@@ -137,6 +139,18 @@ pnpm test
 
 `pnpm test:watch` keeps running, and repeats the affected tests after each change.
 
+The end-to-end tests use a real browser, which has to be downloaded once:
+
+```bash
+pnpm exec playwright install --only-shell chromium
+```
+
+They build the application, start it at port 3100, and need the shop API with its sample data:
+
+```bash
+pnpm test:e2e
+```
+
 ### Using a newer shop API
 
 Change the commit in `compose.yaml` and run `pnpm api:up`. Then save the new contract and generate the types again:
@@ -171,7 +185,7 @@ Format the code:
 pnpm format
 ```
 
-GitHub Actions runs the same checks and the tests on every pull request. A second job starts the shop API, compares it with the saved contract, and builds the application. The steps are in [`ci.yml`](.github/workflows/ci.yml).
+GitHub Actions runs the same checks and the tests on every pull request. A second job starts the shop API, compares it with the saved contract, builds the application and runs the end-to-end tests. The steps are in [`ci.yml`](.github/workflows/ci.yml).
 
 ## Tutorial index
 
@@ -202,6 +216,7 @@ GitHub Actions runs the same checks and the tests on every pull request. A secon
 | Pull request | Branch | What it teaches |
 |---|---|---|
 | [13: Product list](https://github.com/angelprg/nextjs-in-depth/pull/13) | `13-product-list` | Async server components, `use cache`, and a type of our own at the border |
+| [14: End-to-end tests](https://github.com/angelprg/nextjs-in-depth/pull/14) | `14-end-to-end-tests` | Tests in a real browser, locators, and what a tool can say about accessibility |
 
 ## License
 

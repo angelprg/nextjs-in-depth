@@ -61,9 +61,17 @@ jobs:
       - run: pnpm api:contract && pnpm api:types
       - run: git diff --exit-code
 
-      # The build asks the shop API for the products, so it belongs into this job.
+      # Builds the application, starts it, and uses it in a real browser. `--with-deps` also
+      # installs the libraries that the browser needs on Linux.
       - run: cp .env.example .env.local
-      - run: pnpm build
+      - run: pnpm exec playwright install --with-deps --only-shell chromium
+      - run: pnpm test:e2e
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: playwright-traces
+          path: test-results/
+          retention-days: 7
 
       # Shows why something did not start. Otherwise the logs are lost with the machine.
       - if: failure()

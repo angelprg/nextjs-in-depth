@@ -8,6 +8,9 @@ next-env.d.ts
 # Written by TypeScript, to check faster the next time
 *.tsbuildinfo
 
+# Written by Playwright, about failed tests
+test-results/
+
 # Local settings, which may contain secrets
 .env*
 !.env.example
