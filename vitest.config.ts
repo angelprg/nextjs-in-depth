@@ -9,6 +9,7 @@ export default defineConfig({
     env: {
       SHOP_API_URL: "http://shop.test",
       SESSION_SECRET: Buffer.alloc(32).toString("base64"),
+      REDIS_URL: "redis://redis.test",
     },
   },
 });

@@ -36,7 +36,7 @@ function rules(closed, unknown) {
 /** Entries for eslint.config.mjs. */
 export const boundaries = [
   // Pages may use every module, but only from outside.
-  { files: ["src/app/**", "src/proxy.ts"], rules: rules(names, []) },
+  { files: ["src/app/**"], rules: rules(names, []) },
   // The shared code is below all modules, and knows none of them.
   { files: ["src/shared/**"], rules: rules(names, names) },
   ...Object.entries(MODULES).map(([name, allowed]) => {

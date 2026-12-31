@@ -2,12 +2,11 @@
 
 import { redirect } from "next/navigation";
 import { request } from "@/shared/shop-api/request";
-import { endSession, readSession } from "./session";
+import { endSession } from "./session";
 
 export async function logOut(): Promise<void> {
-  const session = await readSession();
   // First our side. Even if the shop API cannot be reached, this browser is logged out.
-  await endSession();
+  const session = await endSession();
   if (session) {
     try {
       // Without this, a stolen copy of the token would stay valid for up to 30 days.

@@ -2,7 +2,7 @@ import { defineConfig, devices } from "@playwright/test";
 
 // Not 3000, so that `pnpm dev` can keep running.
 const address = "http://localhost:3100";
-// The same application, but with a shop API that is not there.
+// The same application, but with a shop API and a Redis that are not there.
 const addressWithoutApi = "http://localhost:3101";
 // Here, each access token counts as too old, so every request has to replace it.
 const addressWithOldTokens = "http://localhost:3102";
@@ -36,7 +36,7 @@ export default defineConfig({
     {
       command: "pnpm start --port 3101",
       url: addressWithoutApi,
-      env: { SHOP_API_URL: "http://localhost:8999" },
+      env: { SHOP_API_URL: "http://localhost:8999", REDIS_URL: "redis://localhost:8999" },
       // It reports each failed request, which is right, and would hide our results.
       stderr: "ignore",
     },
