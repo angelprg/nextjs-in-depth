@@ -1,3 +1,4 @@
+import query from "@tanstack/eslint-plugin-query";
 import nextVitals from "eslint-config-next/core-web-vitals";
 import prettier from "eslint-config-prettier/flat";
 import { defineConfig, globalIgnores } from "eslint/config";
@@ -17,6 +18,9 @@ export default defineConfig([
     extends: [tseslint.configs.strictTypeChecked, tseslint.configs.stylisticTypeChecked],
     languageOptions: { parserOptions: { projectService: true } },
   },
+
+  // Finds a key that forgets something the question depends on, for example.
+  ...query.configs["flat/recommended"],
 
   // Which part of the application may use which other part.
   ...boundaries,
