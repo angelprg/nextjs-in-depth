@@ -11,6 +11,7 @@ const TIMEOUT_MS = 5000;
 interface AnyInput {
   path?: Record<string, string>;
   query?: Record<string, unknown>;
+  headers?: Record<string, string | null | undefined>;
   body?: unknown;
 }
 
@@ -53,10 +54,10 @@ export function requestAs<Name extends Endpoint>(
 async function send<Name extends Endpoint>(
   endpoint: Name,
   input: AnyInput | undefined,
-  headers: Record<string, string> = {},
+  callerHeaders: Record<string, string> = {},
 ): Promise<Result<Output<Name>>> {
   const [method = "GET", template = "/"] = endpoint.split(" ");
-  const { path, query, body } = input ?? {};
+  const { path, query, headers = {}, body } = input ?? {};
   const { shopApiDelayMs } = readSettings();
   if (shopApiDelayMs > 0) await setTimeout(shopApiDelayMs);
 
@@ -66,7 +67,7 @@ async function send<Name extends Endpoint>(
     response = await fetch(addressOf(template, path, query), {
       method,
       body: encoded.body ?? null,
-      headers: { ...encoded.headers, ...headers },
+      headers: { ...encoded.headers, ...withoutGaps(headers), ...callerHeaders },
       // Without a limit, a shop API that hangs would make our pages hang as well.
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });
@@ -100,6 +101,12 @@ function encode(endpoint: Endpoint, body: unknown): Encoded {
   if (endpoint === "POST /auth/token")
     return { body: new URLSearchParams(body as Record<string, string>) };
   return { headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) };
+}
+
+function withoutGaps(headers: NonNullable<AnyInput["headers"]>): Record<string, string> {
+  return Object.fromEntries(
+    Object.entries(headers).flatMap(([name, value]) => (value ? [[name, value]] : [])),
+  );
 }
 
 function addressOf(template: string, path: AnyInput["path"] = {}, query: AnyInput["query"] = {}) {
