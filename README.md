@@ -243,6 +243,12 @@ GitHub Actions runs the same checks and the tests on every pull request. A secon
 | [31: Dark mode](https://github.com/angelprg/nextjs-in-depth/pull/31) | `31-dark-mode` | What the server cannot know, and a page without a flash |
 | [32: Image gallery](https://github.com/angelprg/nextjs-in-depth/pull/32) | `32-image-gallery` | Two pages at the same time, and a dialog with an address |
 
+### 5. Session
+
+| Pull request | Branch | What it teaches |
+|---|---|---|
+| [33: Registration](https://github.com/angelprg/nextjs-in-depth/pull/33) | `33-registration` | Server actions, `useActionState`, and a form that works without JavaScript |
+
 ## License
 
 [MIT](LICENSE)
