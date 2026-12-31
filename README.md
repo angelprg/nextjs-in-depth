@@ -42,13 +42,15 @@ The pull requests of a topic are stacked: each one starts from the branch before
 
 ## Architecture
 
-The project is one Next.js application. A Node.js process, called the Next.js server in this tutorial, turns the components in `src/app` into HTML. There are two pages, the home page and a size guide, inside one shared layout. Only the size finder also runs in the browser; everything else arrives there as finished HTML.
+The project is one Next.js application. A Node.js process, called the Next.js server in this tutorial, turns the components in `src/app` into HTML. There are two pages, the home page and a size guide, inside one shared layout. Only the size finder also runs in the browser; everything else arrives there as finished HTML. The server refuses to start if a setting is missing or wrong.
 
 | Path | Purpose |
 |---|---|
 | `src/app/` | The pages of the shop. The folders become the addresses |
 | `src/app/globals.css` | The design tokens: colours and font |
-| `src/shared/` | Parts that belong to no single page |
+| `src/shared/` | Parts that belong to no single page, and the settings |
+| `src/instrumentation.ts` | Runs once when the server starts, and checks the settings |
+| `.env.example` | All settings, with values for a laptop |
 | `next.config.ts` | Settings of Next.js |
 | `tsconfig.json` | Settings of TypeScript |
 | `eslint.config.mjs` | The rules for finding likely mistakes |
@@ -75,6 +77,12 @@ Install the dependencies:
 
 ```bash
 pnpm install
+```
+
+Create your own settings from the example. Git ignores the copy:
+
+```bash
+cp .env.example .env.local
 ```
 
 Start the application. Changes appear in the browser as soon as you save a file:
@@ -137,6 +145,7 @@ GitHub Actions runs the same checks, the tests and a build on every pull request
 | [04: Tests and continuous integration](https://github.com/angelprg/nextjs-in-depth/pull/4) | `04-tests-and-ci` | Testing plain functions with Vitest, and checks on a clean machine for every pull request |
 | [05: Server and client components](https://github.com/angelprg/nextjs-in-depth/pull/5) | `05-server-and-client-components` | What runs where, what is sent to the browser, and hydration |
 | [06: Styling with Tailwind CSS](https://github.com/angelprg/nextjs-in-depth/pull/6) | `06-styling-with-tailwind` | Utility classes, design tokens and what they cost |
+| [07: Typed settings](https://github.com/angelprg/nextjs-in-depth/pull/7) | `07-typed-settings` | Checking untrusted values with Zod, failing early, and keeping server code out of the browser |
 
 ## License
 
