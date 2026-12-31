@@ -10,6 +10,8 @@ const Environment = z.object({
   SESSION_SECRET: z.base64().length(44, { error: "Must be 32 bytes in Base64" }),
   REDIS_URL: z.url({ protocol: /^rediss?$/, error: "Must begin with redis://" }),
   SESSION_REFRESH_BEFORE_SECONDS: z.coerce.number().int().min(0).default(60),
+  STOREFRONT_SECRET: z.string().min(32),
+  TRUSTED_PROXIES: z.coerce.number().int().min(0).default(0),
   SHOP_API_DELAY_MS: z.coerce.number().int().min(0).default(0),
 });
 
@@ -18,6 +20,10 @@ export interface Settings {
   /** Whoever knows it can read and write sessions. */
   sessionSecret: Buffer;
   redisUrl: string;
+  /** The shop API believes our visitor addresses because of it. */
+  storefrontSecret: string;
+  /** How many of our own servers a request passes before it reaches this one. */
+  trustedProxies: number;
   /** How long before its end an access token gets replaced. */
   sessionRefreshBeforeSeconds: number;
   /** Extra waiting time for each request, to see on a laptop what distance does. */
@@ -37,6 +43,8 @@ export function readSettings(
     shopApiUrl: result.data.SHOP_API_URL,
     sessionSecret: Buffer.from(result.data.SESSION_SECRET, "base64"),
     redisUrl: result.data.REDIS_URL,
+    storefrontSecret: result.data.STOREFRONT_SECRET,
+    trustedProxies: result.data.TRUSTED_PROXIES,
     sessionRefreshBeforeSeconds: result.data.SESSION_REFRESH_BEFORE_SECONDS,
     shopApiDelayMs: result.data.SHOP_API_DELAY_MS,
   };
