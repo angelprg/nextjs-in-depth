@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { formatPrice } from "@/shared/money";
 import { type CartLine, readCart } from "./cart";
+import { QuantityControl } from "./quantity-control";
 
 export async function CartView() {
   const { lines, total } = await readCart();
@@ -30,12 +31,11 @@ function Line({ line }: { line: CartLine }) {
     <li className="flex flex-wrap items-center justify-between gap-4 py-4">
       <div>
         <p className="font-medium">{name}</p>
-        <p className="text-muted">
-          {quantity} × {formatPrice(unitPrice)}
-        </p>
+        <p className="text-muted">{formatPrice(unitPrice)} each</p>
         {available < quantity && <p className="text-danger">{shortage(available)}</p>}
       </div>
-      <p>{formatPrice(total)}</p>
+      <QuantityControl line={line} />
+      <p className="min-w-24 text-right">{formatPrice(total)}</p>
     </li>
   );
 }
