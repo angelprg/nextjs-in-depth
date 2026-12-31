@@ -3,14 +3,14 @@
 /* The design of the shop in one place. Each value creates classes: `--color-accent` gives
    `text-accent`, `bg-accent`, `border-accent` and more. */
 @theme {
-  /* Named by purpose, not by colour, so that dark mode can later change the values. */
-  --color-canvas: #fafaf8;
-  --color-surface: #ffffff;
-  --color-ink: #1f1f1c;
-  --color-muted: #5c5c57;
-  --color-line: #e2e2dc;
-  --color-accent: #0f6b4f;
-  --color-danger: #b3261e;
+  /* Named by purpose, not by colour. `light-dark` contains the value for each `color-scheme`. */
+  --color-canvas: light-dark(#fafaf8, #161614);
+  --color-surface: light-dark(#ffffff, #22221f);
+  --color-ink: light-dark(#1f1f1c, #ededea);
+  --color-muted: light-dark(#5c5c57, #a9a9a2);
+  --color-line: light-dark(#e2e2dc, #3a3a35);
+  --color-accent: light-dark(#0f6b4f, #5cc9a2);
+  --color-danger: light-dark(#b3261e, #ff8a80);
 
   /* The font of the visitor's system. It looks familiar and needs no download. */
   --font-sans: system-ui, sans-serif;
@@ -18,6 +18,17 @@
 
 /* Defaults for plain HTML elements. Classes always win over this layer. */
 @layer base {
+  /* Follow the device, unless the visitor has chosen something else. */
+  :root {
+    color-scheme: light dark;
+  }
+  [data-theme="light"] {
+    color-scheme: light;
+  }
+  [data-theme="dark"] {
+    color-scheme: dark;
+  }
+
   a {
     @apply text-accent underline underline-offset-4;
   }

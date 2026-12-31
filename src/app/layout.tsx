@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { QuickSearch } from "@/catalog/quick-search";
 import { SiteFooter } from "@/shared/site-footer";
 import { SiteHeader } from "@/shared/site-header";
+import { THEME_SCRIPT } from "@/shared/theme/theme-script";
 
 import "./globals.css";
 
@@ -15,7 +16,11 @@ export const metadata: Metadata = {
 // Every page appears inside this component. It is the only place with `<html>` and `<body>`.
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en">
+    // The script changes <html> before React sees it. That is intended, so React stays quiet.
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body className="flex min-h-dvh flex-col bg-canvas text-ink">
         <SiteHeader>
           <QuickSearch />
