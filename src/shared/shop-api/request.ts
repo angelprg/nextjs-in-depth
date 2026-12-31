@@ -38,18 +38,35 @@ export interface Caller {
 
 /** The same in the name of somebody. For a logged-in user, take `requestAsUser`. */
 export function requestAs<Name extends Endpoint>(
-  { accessToken, clientAddress }: Caller,
+  caller: Caller,
   endpoint: Name,
   ...[input]: InputArguments<Name>
 ): Promise<Result<Output<Name>>> {
-  return send(endpoint, input, {
-    ...(accessToken && { Authorization: `Bearer ${accessToken}` }),
-    ...(clientAddress && {
-      "X-Client-Address": clientAddress,
-      "X-Storefront-Secret": readSettings().storefrontSecret,
-    }),
-  });
+  return send(endpoint, input, headersOf(caller));
 }
+
+/**
+ * For an answer that goes on as long as somebody listens. So there is no time limit, and it
+ * only ends early through `signal`. Returns the answer untouched, also a refusal.
+ */
+export function streamAs<Name extends Endpoint>(
+  caller: Caller,
+  signal: AbortSignal,
+  endpoint: Name,
+  ...[input]: InputArguments<Name>
+): Promise<Response> {
+  const [, template = "/"] = endpoint.split(" ");
+  const { path, query }: AnyInput = input ?? {};
+  return fetch(addressOf(template, path, query), { headers: headersOf(caller), signal });
+}
+
+const headersOf = ({ accessToken, clientAddress }: Caller): Record<string, string> => ({
+  ...(accessToken && { Authorization: `Bearer ${accessToken}` }),
+  ...(clientAddress && {
+    "X-Client-Address": clientAddress,
+    "X-Storefront-Secret": readSettings().storefrontSecret,
+  }),
+});
 
 async function send<Name extends Endpoint>(
   endpoint: Name,

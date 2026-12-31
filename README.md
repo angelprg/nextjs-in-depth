@@ -46,6 +46,8 @@ The project is one Next.js application. A Node.js process, called the Next.js se
 
 Customers can register, log in, fill a cart, order, and follow their orders. The browser only gets a cookie with a random number. The tokens for the shop API stay on the server, encrypted in Redis, and are renewed there. Visitors can fill a cart before they log in. It is kept in a cookie, and moves into their account at the login. An order carries a key, so that sending it again after a lost answer does not order twice.
 
+Two things change while a page is open. The stock of a product is asked for again every ten seconds, and the status of an order arrives as a stream, which our server passes on from the shop API. Both are kept in the browser by React Query.
+
 The shop API runs next to it in Docker, together with its database. `compose.yaml` takes it from its own repository, at a fixed commit. Its description of itself is saved here as a contract, and the TypeScript types are generated from that. CI fails if the three no longer belong together.
 
 | Path | Purpose |
@@ -93,7 +95,7 @@ For each piece of data, take the first line that fits:
 | Follows from other data | Nowhere. Calculate it | The total while a quantity changes |
 | Should survive a reload, or be sent to a friend | The address | Filters of the product list |
 | Comes from the shop, and is right until somebody does something | Server components, and server actions that refresh the page | Products, cart, orders |
-| Comes from the shop, and changes while somebody looks at it | React Query, filled by the server | Stock |
+| Comes from the shop, and changes while somebody looks at it | React Query | Stock, further pages of a list, status of an order |
 | Belongs to one component | `useState`, or `useReducer` for several steps | An open dialog, the checkout |
 | Belongs to components that stand inside of each other | A context | The chosen variant |
 
@@ -302,6 +304,7 @@ GitHub Actions runs the same checks and the tests on every pull request. A secon
 | [53: React Query](https://github.com/angelprg/nextjs-in-depth/pull/53) | `53-react-query` | Query keys, freshness and shared requests |
 | [54: Data of the server and the browser](https://github.com/angelprg/nextjs-in-depth/pull/54) | `54-server-and-browser-data` | Handing server data to the browser, and choosing where data lives |
 | [55: Endless list](https://github.com/angelprg/nextjs-in-depth/pull/55) | `55-endless-list` | Infinite queries, and noticing what becomes visible |
+| [56: Live order status](https://github.com/angelprg/nextjs-in-depth/pull/56) | `56-live-order-status` | Passing a stream on, cancelling it and connecting again |
 
 ## License
 
