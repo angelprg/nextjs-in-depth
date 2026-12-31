@@ -222,6 +222,7 @@ GitHub Actions runs the same checks and the tests on every pull request. A secon
 | [17: Parallel requests](https://github.com/angelprg/nextjs-in-depth/pull/17) | `17-parallel-requests` | `Promise.all`, components that load their own data, and `cache` |
 | [18: Errors and not found](https://github.com/angelprg/nextjs-in-depth/pull/18) | `18-errors-and-not-found` | Error boundaries, time limits, and pages for what does not exist |
 | [19: Product page](https://github.com/angelprg/nextjs-in-depth/pull/19) | `19-product-page` | Dynamic routes, metadata, and why the status is 200 |
+| [20: Variant picker](https://github.com/angelprg/nextjs-in-depth/pull/20) | `20-variant-picker` | State and derived values, and why no effect is needed |
 
 ## License
 
