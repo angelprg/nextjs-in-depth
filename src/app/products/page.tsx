@@ -1,17 +1,27 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { ProductList } from "@/catalog/product-list";
+import { FilterForm } from "@/catalog/filter-form";
+import { addressOf, parseFilters } from "@/catalog/filters";
 import { ProductGridSkeleton } from "@/catalog/product-grid-skeleton";
+import { ProductList } from "@/catalog/product-list";
 
 export const metadata: Metadata = { title: "Products" };
 
-export default function ProductsPage() {
+export default function ProductsPage({ searchParams }: PageProps<"/products">) {
+  const filters = searchParams.then(parseFilters);
+
   return (
     <>
       <h1 className="mb-8 text-3xl font-semibold">Products</h1>
-      {/* Everything outside is sent at once. The list follows when the shop API has answered. */}
+      {/* Everything outside is sent at once. The rest depends on the address. */}
       <Suspense fallback={<ProductGridSkeleton />}>
-        <ProductList />
+        {/* A new key makes a new form, and so its fields show what the address says. */}
+        {filters.then((filters) => (
+          <FilterForm key={addressOf(filters)} filters={filters} />
+        ))}
+        {filters.then((filters) => (
+          <ProductList filters={filters} />
+        ))}
       </Suspense>
     </>
   );

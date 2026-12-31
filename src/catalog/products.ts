@@ -5,6 +5,7 @@ import { type Cents, cents } from "@/shared/money";
 import type { ProductRead } from "@/shared/shop-api/generated";
 import { request } from "@/shared/shop-api/request";
 import { dataOf } from "@/shared/shop-api/result";
+import type { Filters } from "./filters";
 
 export interface Variant {
   id: VariantId;
@@ -21,13 +22,37 @@ export interface Product {
   variants: Variant[];
 }
 
-/** The newest products, of one category or of all. */
+export interface ProductPage {
+  products: Product[];
+  /** Where the next page starts, if there is one. */
+  nextCursor: string | undefined;
+}
+
 export async function listProducts({
   category,
-  limit = 24,
-}: { category?: string; limit?: number } = {}): Promise<Product[]> {
-  const page = dataOf(await request("GET /products", { query: { category, limit } }));
-  return page.items.map(toProduct);
+  sort,
+  min,
+  max,
+  cursor,
+  limit = 12,
+}: Partial<Filters> & { limit?: number } = {}): Promise<ProductPage> {
+  const result = await request("GET /products", {
+    query: {
+      category,
+      sort,
+      min_price: min && min * 100,
+      max_price: max && max * 100,
+      cursor,
+      limit,
+    },
+  });
+  // The cursor is from another sort order, or somebody has changed it. Start again.
+  if (!result.ok && result.problem.kind === "invalid" && cursor) {
+    return listProducts({ category, sort, min, max, limit });
+  }
+
+  const page = dataOf(result);
+  return { products: page.items.map(toProduct), nextCursor: page.next_cursor ?? undefined };
 }
 
 /** Returns undefined if there is no such product. */
