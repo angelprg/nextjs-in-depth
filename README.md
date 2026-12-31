@@ -134,6 +134,7 @@ GitHub Actions runs the same checks, the tests and a build on every pull request
 | [02: Code quality with TypeScript, ESLint and Prettier](https://github.com/angelprg/nextjs-in-depth/pull/2) | `02-code-quality` | What a type checker, a linter and a formatter each catch |
 | [03: Pages and layouts](https://github.com/angelprg/nextjs-in-depth/pull/3) | `03-pages-and-layouts` | How folders become addresses, and why a layout stays when the page changes |
 | [04: Tests and continuous integration](https://github.com/angelprg/nextjs-in-depth/pull/4) | `04-tests-and-ci` | Testing plain functions with Vitest, and checks on a clean machine for every pull request |
+| [05: Server and client components](https://github.com/angelprg/nextjs-in-depth/pull/5) | `05-server-and-client-components` | What runs where, what is sent to the browser, and hydration |
 
 ## License
 
