@@ -1,4 +1,6 @@
 import type {
+  AddItemData,
+  AddItemResponses,
   ListCategoriesData,
   ListCategoriesResponses,
   ListImagesData,
@@ -21,10 +23,14 @@ import type {
   ReadProductResponses,
   RefreshData,
   RefreshResponses,
+  RemoveItemData,
+  RemoveItemResponses,
   RegisterData,
   RegisterResponses,
   SearchProductsData,
   SearchProductsResponses,
+  SetQuantityData,
+  SetQuantityResponses,
 } from "./generated";
 
 /** Every part of the shop API that we use: what goes in, and what comes out. */
@@ -44,6 +50,9 @@ export interface Endpoints {
   "POST /auth/logout": { input: LogOutData; output: LogOutResponses };
   "POST /auth/refresh": { input: RefreshData; output: RefreshResponses };
   "POST /auth/token": { input: LogInData; output: LogInResponses };
+  "POST /cart/items": { input: AddItemData; output: AddItemResponses };
+  "PUT /cart/items/{variant_id}": { input: SetQuantityData; output: SetQuantityResponses };
+  "DELETE /cart/items/{variant_id}": { input: RemoveItemData; output: RemoveItemResponses };
   "POST /users": { input: RegisterData; output: RegisterResponses };
 }
 
