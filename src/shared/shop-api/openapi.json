@@ -1,0 +1,1576 @@
+{
+  "openapi": "3.1.0",
+  "info": { "title": "Shop API", "version": "0.1.0" },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": ["health"],
+        "summary": "Read Health",
+        "description": "Is the process alive? If not, starting it again would help.\n\nThis asks nobody else. If the database is down, a restart would not bring it back.",
+        "operationId": "read_health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": { "type": "string" },
+                  "type": "object",
+                  "title": "Response Read Health Health Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "The request is not valid",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Problem" } }
+            }
+          }
+        }
+      }
+    },
+    "/health/ready": {
+      "get": {
+        "tags": ["health"],
+        "summary": "Read Readiness",
+        "description": "Can the process do its work? If not, others should get the requests.",
+        "operationId": "read_readiness_health_ready_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": { "type": "string" },
+                  "type": "object",
+                  "title": "Response Read Readiness Health Ready Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "The request is not valid",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Problem" } }
+            }
+          }
+        }
+      }
+    },
+    "/categories": {
+      "get": {
+        "tags": ["categories"],
+        "summary": "List Categories",
+        "operationId": "list_categories_categories_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": { "$ref": "#/components/schemas/CategoryRead" },
+                  "type": "array",
+                  "title": "Response List Categories Categories Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "The request is not valid",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Problem" } }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": ["categories"],
+        "summary": "Create Category",
+        "operationId": "create_category_categories_post",
+        "requestBody": {
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/CategoryCreate" } }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/CategoryRead" } }
+            }
+          },
+          "422": {
+            "description": "The request is not valid",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Problem" } }
+            }
+          }
+        },
+        "security": [{ "OAuth2PasswordBearer": [] }]
+      }
+    },
+    "/categories/{category_id}": {
+      "delete": {
+        "tags": ["categories"],
+        "summary": "Delete Category",
+        "operationId": "delete_category_categories__category_id__delete",
+        "security": [{ "OAuth2PasswordBearer": [] }],
+        "parameters": [
+          {
+            "name": "category_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Category Id" }
+          }
+        ],
+        "responses": {
+          "204": { "description": "Successful Response" },
+          "422": {
+            "description": "The request is not valid",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Problem" } }
+            }
+          }
+        }
+      }
+    },
+    "/products": {
+      "post": {
+        "tags": ["products"],
+        "summary": "Create Product",
+        "operationId": "create_product_products_post",
+        "security": [{ "OAuth2PasswordBearer": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/ProductCreate" } }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ProductRead" } }
+            }
+          },
+          "422": {
+            "description": "The request is not valid",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Problem" } }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": ["products"],
+        "summary": "List Products",
+        "operationId": "list_products_products_get",
+        "parameters": [
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "$ref": "#/components/schemas/Slug" }, { "type": "null" }],
+              "title": "Category"
+            }
+          },
+          {
+            "name": "min_price",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "integer", "minimum": 0 }, { "type": "null" }],
+              "title": "Min Price"
+            }
+          },
+          {
+            "name": "max_price",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "integer", "minimum": 0 }, { "type": "null" }],
+              "title": "Max Price"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": { "$ref": "#/components/schemas/ProductSort", "default": "newest" }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": { "anyOf": [{ "type": "string" }, { "type": "null" }], "title": "Cursor" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Page_ProductRead_" } }
+            }
+          },
+          "422": {
+            "description": "The request is not valid",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Problem" } }
+            }
+          }
+        }
+      }
+    },
+    "/products/export": {
+      "get": {
+        "tags": ["products"],
+        "summary": "Export Prices",
+        "description": "The prices of all variants as a CSV file.",
+        "operationId": "export_prices_products_export_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "text/csv": { "schema": { "type": "string" } } }
+          },
+          "422": {
+            "description": "The request is not valid",
+            "content": { "text/csv": { "schema": { "$ref": "#/components/schemas/Problem" } } }
+          }
+        },
+        "security": [{ "OAuth2PasswordBearer": [] }]
+      }
+    },
+    "/products/search": {
+      "get": {
+        "tags": ["products"],
+        "summary": "Search Products",
+        "operationId": "search_products_products_search_get",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": { "type": "string", "minLength": 2, "maxLength": 100, "title": "Q" }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/SearchResults" } }
+            }
+          },
+          "422": {
+            "description": "The request is not valid",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Problem" } }
+            }
+          }
+        }
+      }
+    },
+    "/products/{product_id}": {
+      "get": {
+        "tags": ["products"],
+        "summary": "Read Product",
+        "operationId": "read_product_products__product_id__get",
+        "parameters": [
+          {
+            "name": "product_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Product Id" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ProductRead" } }
+            }
+          },
+          "422": {
+            "description": "The request is not valid",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Problem" } }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": ["products"],
+        "summary": "Update Product",
+        "operationId": "update_product_products__product_id__patch",
+        "security": [{ "OAuth2PasswordBearer": [] }],
+        "parameters": [
+          {
+            "name": "product_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Product Id" }
+          },
+          {
+            "name": "if-match",
+            "in": "header",
+            "required": false,
+            "schema": { "anyOf": [{ "type": "string" }, { "type": "null" }], "title": "If-Match" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/ProductUpdate" } }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ProductRead" } }
+            }
+          },
+          "422": {
+            "description": "The request is not valid",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Problem" } }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": ["products"],
+        "summary": "Delete Product",
+        "operationId": "delete_product_products__product_id__delete",
+        "security": [{ "OAuth2PasswordBearer": [] }],
+        "parameters": [
+          {
+            "name": "product_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Product Id" }
+          }
+        ],
+        "responses": {
+          "204": { "description": "Successful Response" },
+          "422": {
+            "description": "The request is not valid",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Problem" } }
+            }
+          }
+        }
+      }
+    },
+    "/products/{product_id}/variants": {
+      "post": {
+        "tags": ["products"],
+        "summary": "Add Variant",
+        "operationId": "add_variant_products__product_id__variants_post",
+        "security": [{ "OAuth2PasswordBearer": [] }],
+        "parameters": [
+          {
+            "name": "product_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Product Id" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/VariantCreate" } }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/VariantRead" } }
+            }
+          },
+          "422": {
+            "description": "The request is not valid",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Problem" } }
+            }
+          }
+        }
+      }
+    },
+    "/products/{product_id}/variants/{variant_id}": {
+      "delete": {
+        "tags": ["products"],
+        "summary": "Remove Variant",
+        "operationId": "remove_variant_products__product_id__variants__variant_id__delete",
+        "security": [{ "OAuth2PasswordBearer": [] }],
+        "parameters": [
+          {
+            "name": "variant_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Variant Id" }
+          },
+          {
+            "name": "product_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Product Id" }
+          }
+        ],
+        "responses": {
+          "204": { "description": "Successful Response" },
+          "422": {
+            "description": "The request is not valid",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Problem" } }
+            }
+          }
+        }
+      }
+    },
+    "/products/{product_id}/images/uploads": {
+      "post": {
+        "tags": ["images"],
+        "summary": "Permit Upload",
+        "description": "Step 1. The file itself goes to the storage, not to this API.",
+        "operationId": "permit_upload_products__product_id__images_uploads_post",
+        "security": [{ "OAuth2PasswordBearer": [] }],
+        "parameters": [
+          {
+            "name": "product_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Product Id" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/UploadCreate" } }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/UploadPermission" } }
+            }
+          },
+          "422": {
+            "description": "The request is not valid",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Problem" } }
+            }
+          }
+        }
+      }
+    },
+    "/products/{product_id}/images/{image_id}": {
+      "put": {
+        "tags": ["images"],
+        "summary": "Add Image",
+        "description": "Step 2, after the upload. From now on, everybody can see the image.",
+        "operationId": "add_image_products__product_id__images__image_id__put",
+        "security": [{ "OAuth2PasswordBearer": [] }],
+        "parameters": [
+          {
+            "name": "product_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Product Id" }
+          },
+          {
+            "name": "image_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Image Id" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ImageRead" } }
+            }
+          },
+          "422": {
+            "description": "The request is not valid",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Problem" } }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": ["images"],
+        "summary": "Delete Image",
+        "operationId": "delete_image_products__product_id__images__image_id__delete",
+        "security": [{ "OAuth2PasswordBearer": [] }],
+        "parameters": [
+          {
+            "name": "product_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Product Id" }
+          },
+          {
+            "name": "image_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Image Id" }
+          }
+        ],
+        "responses": {
+          "204": { "description": "Successful Response" },
+          "422": {
+            "description": "The request is not valid",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Problem" } }
+            }
+          }
+        }
+      }
+    },
+    "/products/{product_id}/images": {
+      "get": {
+        "tags": ["images"],
+        "summary": "List Images",
+        "operationId": "list_images_products__product_id__images_get",
+        "parameters": [
+          {
+            "name": "product_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Product Id" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/ImageRead" },
+                  "title": "Response List Images Products  Product Id  Images Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "The request is not valid",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Problem" } }
+            }
+          }
+        }
+      }
+    },
+    "/stock": {
+      "get": {
+        "tags": ["inventory"],
+        "summary": "Read Availability",
+        "operationId": "read_availability_stock_get",
+        "parameters": [
+          {
+            "name": "variant_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "array",
+              "items": { "type": "string", "format": "uuid" },
+              "minItems": 1,
+              "maxItems": 100,
+              "title": "Variant Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/Availability" },
+                  "title": "Response Read Availability Stock Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "The request is not valid",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Problem" } }
+            }
+          }
+        }
+      }
+    },
+    "/stock/{variant_id}": {
+      "put": {
+        "tags": ["inventory"],
+        "summary": "Set Stock",
+        "operationId": "set_stock_stock__variant_id__put",
+        "security": [{ "OAuth2PasswordBearer": [] }],
+        "parameters": [
+          {
+            "name": "variant_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Variant Id" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/StockUpdate" } }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/StockRead" } }
+            }
+          },
+          "422": {
+            "description": "The request is not valid",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Problem" } }
+            }
+          }
+        }
+      }
+    },
+    "/cart": {
+      "get": {
+        "tags": ["cart"],
+        "summary": "Read Cart",
+        "operationId": "read_cart_cart_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/CartRead" } }
+            }
+          },
+          "422": {
+            "description": "The request is not valid",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Problem" } }
+            }
+          }
+        },
+        "security": [{ "OAuth2PasswordBearer": [] }]
+      }
+    },
+    "/cart/items": {
+      "post": {
+        "tags": ["cart"],
+        "summary": "Add Item",
+        "operationId": "add_item_cart_items_post",
+        "requestBody": {
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/CartItemAdd" } }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/CartRead" } }
+            }
+          },
+          "422": {
+            "description": "The request is not valid",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Problem" } }
+            }
+          }
+        },
+        "security": [{ "OAuth2PasswordBearer": [] }]
+      }
+    },
+    "/cart/items/{variant_id}": {
+      "put": {
+        "tags": ["cart"],
+        "summary": "Set Quantity",
+        "operationId": "set_quantity_cart_items__variant_id__put",
+        "security": [{ "OAuth2PasswordBearer": [] }],
+        "parameters": [
+          {
+            "name": "variant_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Variant Id" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/CartItemUpdate" } }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/CartRead" } }
+            }
+          },
+          "422": {
+            "description": "The request is not valid",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Problem" } }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": ["cart"],
+        "summary": "Remove Item",
+        "operationId": "remove_item_cart_items__variant_id__delete",
+        "security": [{ "OAuth2PasswordBearer": [] }],
+        "parameters": [
+          {
+            "name": "variant_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Variant Id" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/CartRead" } }
+            }
+          },
+          "422": {
+            "description": "The request is not valid",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Problem" } }
+            }
+          }
+        }
+      }
+    },
+    "/orders": {
+      "post": {
+        "tags": ["orders"],
+        "summary": "Place Order",
+        "description": "Send the same `Idempotency-Key` again to repeat a request safely.",
+        "operationId": "place_order_orders_post",
+        "security": [{ "OAuth2PasswordBearer": [] }],
+        "parameters": [
+          {
+            "name": "idempotency-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "string", "minLength": 1, "maxLength": 255 }, { "type": "null" }],
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/OrderRead" } }
+            }
+          },
+          "422": {
+            "description": "The request is not valid",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Problem" } }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": ["orders"],
+        "summary": "List Orders",
+        "operationId": "list_orders_orders_get",
+        "security": [{ "OAuth2PasswordBearer": [] }],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/OrderRead" },
+                  "title": "Response List Orders Orders Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "The request is not valid",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Problem" } }
+            }
+          }
+        }
+      }
+    },
+    "/orders/{order_id}": {
+      "get": {
+        "tags": ["orders"],
+        "summary": "Read Order",
+        "operationId": "read_order_orders__order_id__get",
+        "security": [{ "OAuth2PasswordBearer": [] }],
+        "parameters": [
+          {
+            "name": "order_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Order Id" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/OrderRead" } }
+            }
+          },
+          "422": {
+            "description": "The request is not valid",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Problem" } }
+            }
+          }
+        }
+      }
+    },
+    "/orders/{order_id}/events": {
+      "get": {
+        "tags": ["orders"],
+        "summary": "Follow Order",
+        "description": "Send the status now, and each time it changes, until it is final.\n\nThe stream also ends if this process has to stop. Browsers then connect again by\nthemselves, and reach another process.",
+        "operationId": "follow_order_orders__order_id__events_get",
+        "security": [{ "OAuth2PasswordBearer": [] }],
+        "parameters": [
+          {
+            "name": "order_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Order Id" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "text/event-stream": {
+                "itemSchema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "string",
+                      "contentMediaType": "application/json",
+                      "contentSchema": { "$ref": "#/components/schemas/OrderStatusRead" }
+                    },
+                    "event": { "type": "string" },
+                    "id": { "type": "string" },
+                    "retry": { "type": "integer", "minimum": 0 }
+                  },
+                  "required": ["data"]
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "The request is not valid",
+            "content": {
+              "text/event-stream": { "schema": { "$ref": "#/components/schemas/Problem" } }
+            }
+          }
+        }
+      }
+    },
+    "/orders/{order_id}/confirm": {
+      "post": {
+        "tags": ["orders"],
+        "summary": "Confirm Order",
+        "operationId": "confirm_order_orders__order_id__confirm_post",
+        "security": [{ "OAuth2PasswordBearer": [] }],
+        "parameters": [
+          {
+            "name": "order_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Order Id" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/OrderRead" } }
+            }
+          },
+          "422": {
+            "description": "The request is not valid",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Problem" } }
+            }
+          }
+        }
+      }
+    },
+    "/orders/{order_id}/cancel": {
+      "post": {
+        "tags": ["orders"],
+        "summary": "Cancel Order",
+        "operationId": "cancel_order_orders__order_id__cancel_post",
+        "security": [{ "OAuth2PasswordBearer": [] }],
+        "parameters": [
+          {
+            "name": "order_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Order Id" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/OrderRead" } }
+            }
+          },
+          "422": {
+            "description": "The request is not valid",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Problem" } }
+            }
+          }
+        }
+      }
+    },
+    "/users": {
+      "post": {
+        "tags": ["users"],
+        "summary": "Register",
+        "operationId": "register_users_post",
+        "requestBody": {
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/UserCreate" } }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/UserRead" } }
+            }
+          },
+          "422": {
+            "description": "The request is not valid",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Problem" } }
+            }
+          }
+        }
+      }
+    },
+    "/users/me": {
+      "get": {
+        "tags": ["users"],
+        "summary": "Read Current User",
+        "operationId": "read_current_user_users_me_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/UserRead" } }
+            }
+          },
+          "422": {
+            "description": "The request is not valid",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Problem" } }
+            }
+          }
+        },
+        "security": [{ "OAuth2PasswordBearer": [] }]
+      }
+    },
+    "/auth/token": {
+      "post": {
+        "tags": ["authentication"],
+        "summary": "Log In",
+        "operationId": "log_in_auth_token_post",
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": { "$ref": "#/components/schemas/Body_log_in_auth_token_post" }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/TokenPair" } }
+            }
+          },
+          "422": {
+            "description": "The request is not valid",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Problem" } }
+            }
+          }
+        }
+      }
+    },
+    "/auth/refresh": {
+      "post": {
+        "tags": ["authentication"],
+        "summary": "Refresh",
+        "operationId": "refresh_auth_refresh_post",
+        "requestBody": {
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/RefreshRequest" } }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/TokenPair" } }
+            }
+          },
+          "422": {
+            "description": "The request is not valid",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Problem" } }
+            }
+          }
+        }
+      }
+    },
+    "/auth/logout": {
+      "post": {
+        "tags": ["authentication"],
+        "summary": "Log Out",
+        "operationId": "log_out_auth_logout_post",
+        "requestBody": {
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/RefreshRequest" } }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": { "description": "Successful Response" },
+          "422": {
+            "description": "The request is not valid",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Problem" } }
+            }
+          }
+        }
+      }
+    }
+  },
+  "webhooks": {
+    "order": {
+      "post": {
+        "summary": "Order Webhook",
+        "description": "We send this to the address of the store when something happens to an order.\n\nAny answer with a status from 200 to 299 confirms it. Otherwise, we try again.",
+        "operationId": "order_webhookorder_post",
+        "requestBody": {
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/OrderWebhook" } }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": { "description": "Successful Response" },
+          "4XX": { "description": "Refused. We will try again later." }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Availability": {
+        "properties": {
+          "variant_id": { "type": "string", "format": "uuid", "title": "Variant Id" },
+          "available": { "type": "integer", "title": "Available" }
+        },
+        "type": "object",
+        "required": ["variant_id", "available"],
+        "title": "Availability",
+        "description": "The only number that customers need."
+      },
+      "Body_log_in_auth_token_post": {
+        "properties": {
+          "grant_type": {
+            "anyOf": [{ "type": "string", "pattern": "^password$" }, { "type": "null" }],
+            "title": "Grant Type"
+          },
+          "username": { "type": "string", "title": "Username" },
+          "password": { "type": "string", "format": "password", "title": "Password" },
+          "scope": { "type": "string", "title": "Scope", "default": "" },
+          "client_id": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Client Id"
+          },
+          "client_secret": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "format": "password",
+            "title": "Client Secret"
+          }
+        },
+        "type": "object",
+        "required": ["username", "password"],
+        "title": "Body_log_in_auth_token_post"
+      },
+      "CartItemAdd": {
+        "properties": {
+          "variant_id": { "type": "string", "format": "uuid", "title": "Variant Id" },
+          "quantity": { "$ref": "#/components/schemas/Quantity", "default": 1 }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": ["variant_id"],
+        "title": "CartItemAdd"
+      },
+      "CartItemUpdate": {
+        "properties": { "quantity": { "$ref": "#/components/schemas/Quantity" } },
+        "additionalProperties": false,
+        "type": "object",
+        "required": ["quantity"],
+        "title": "CartItemUpdate"
+      },
+      "CartLine": {
+        "properties": {
+          "variant_id": { "type": "string", "format": "uuid", "title": "Variant Id" },
+          "sku": { "type": "string", "title": "Sku" },
+          "name": { "type": "string", "title": "Name" },
+          "unit_price_minor": { "type": "integer", "title": "Unit Price Minor" },
+          "quantity": { "type": "integer", "title": "Quantity" },
+          "total_minor": { "type": "integer", "title": "Total Minor" },
+          "available": { "type": "integer", "title": "Available" }
+        },
+        "type": "object",
+        "required": [
+          "variant_id",
+          "sku",
+          "name",
+          "unit_price_minor",
+          "quantity",
+          "total_minor",
+          "available"
+        ],
+        "title": "CartLine"
+      },
+      "CartRead": {
+        "properties": {
+          "lines": {
+            "items": { "$ref": "#/components/schemas/CartLine" },
+            "type": "array",
+            "title": "Lines"
+          },
+          "total_minor": { "type": "integer", "title": "Total Minor" },
+          "currency": { "type": "string", "const": "EUR", "title": "Currency", "default": "EUR" }
+        },
+        "type": "object",
+        "required": ["lines", "total_minor"],
+        "title": "CartRead"
+      },
+      "CategoryCreate": {
+        "properties": {
+          "name": { "$ref": "#/components/schemas/Name" },
+          "slug": { "$ref": "#/components/schemas/Slug" }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": ["name", "slug"],
+        "title": "CategoryCreate"
+      },
+      "CategoryRead": {
+        "properties": {
+          "id": { "type": "string", "format": "uuid", "title": "Id" },
+          "name": { "type": "string", "title": "Name" },
+          "slug": { "type": "string", "title": "Slug" }
+        },
+        "type": "object",
+        "required": ["id", "name", "slug"],
+        "title": "CategoryRead"
+      },
+      "Email": { "type": "string", "format": "email" },
+      "EventType": {
+        "type": "string",
+        "enum": ["order_placed", "order_confirmed", "order_cancelled"]
+      },
+      "ImageFormat": {
+        "type": "string",
+        "enum": ["image/jpeg", "image/png", "image/webp"],
+        "title": "ImageFormat",
+        "description": "The values are media types, as in the header `Content-Type`."
+      },
+      "ImageRead": {
+        "properties": {
+          "id": { "type": "string", "format": "uuid", "title": "Id" },
+          "url": { "type": "string", "title": "Url" }
+        },
+        "type": "object",
+        "required": ["id", "url"],
+        "title": "ImageRead"
+      },
+      "InvalidField": {
+        "properties": {
+          "location": {
+            "items": { "anyOf": [{ "type": "string" }, { "type": "integer" }] },
+            "type": "array",
+            "title": "Location"
+          },
+          "message": { "type": "string", "title": "Message" }
+        },
+        "type": "object",
+        "required": ["location", "message"],
+        "title": "InvalidField"
+      },
+      "Name": { "type": "string", "maxLength": 200, "minLength": 1 },
+      "OrderLineRead": {
+        "properties": {
+          "variant_id": { "type": "string", "format": "uuid", "title": "Variant Id" },
+          "sku": { "type": "string", "title": "Sku" },
+          "name": { "type": "string", "title": "Name" },
+          "unit_price_minor": { "type": "integer", "title": "Unit Price Minor" },
+          "quantity": { "type": "integer", "title": "Quantity" },
+          "total_minor": { "type": "integer", "title": "Total Minor" }
+        },
+        "type": "object",
+        "required": ["variant_id", "sku", "name", "unit_price_minor", "quantity", "total_minor"],
+        "title": "OrderLineRead"
+      },
+      "OrderRead": {
+        "properties": {
+          "id": { "type": "string", "format": "uuid", "title": "Id" },
+          "status": { "$ref": "#/components/schemas/OrderStatus" },
+          "created_at": { "type": "string", "format": "date-time", "title": "Created At" },
+          "lines": {
+            "items": { "$ref": "#/components/schemas/OrderLineRead" },
+            "type": "array",
+            "title": "Lines"
+          },
+          "total_minor": { "type": "integer", "title": "Total Minor" },
+          "currency": { "type": "string", "const": "EUR", "title": "Currency", "default": "EUR" }
+        },
+        "type": "object",
+        "required": ["id", "status", "created_at", "lines", "total_minor"],
+        "title": "OrderRead"
+      },
+      "OrderReference": {
+        "properties": { "order_id": { "type": "string", "format": "uuid", "title": "Order Id" } },
+        "type": "object",
+        "required": ["order_id"],
+        "title": "OrderReference"
+      },
+      "OrderStatus": {
+        "type": "string",
+        "enum": ["pending", "confirmed", "cancelled"],
+        "title": "OrderStatus"
+      },
+      "OrderStatusRead": {
+        "properties": { "status": { "$ref": "#/components/schemas/OrderStatus" } },
+        "type": "object",
+        "required": ["status"],
+        "title": "OrderStatusRead"
+      },
+      "OrderWebhook": {
+        "properties": {
+          "type": { "$ref": "#/components/schemas/EventType" },
+          "data": { "$ref": "#/components/schemas/OrderReference" }
+        },
+        "type": "object",
+        "required": ["type", "data"],
+        "title": "OrderWebhook",
+        "description": "Contains only the id. Whoever wants to know more asks the API."
+      },
+      "Page_ProductRead_": {
+        "properties": {
+          "items": {
+            "items": { "$ref": "#/components/schemas/ProductRead" },
+            "type": "array",
+            "title": "Items"
+          },
+          "next_cursor": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Next Cursor"
+          }
+        },
+        "type": "object",
+        "required": ["items", "next_cursor"],
+        "title": "Page[ProductRead]"
+      },
+      "Problem": {
+        "properties": {
+          "title": { "type": "string", "title": "Title" },
+          "status": { "type": "integer", "title": "Status" },
+          "detail": { "type": "string", "title": "Detail" },
+          "errors": {
+            "items": { "$ref": "#/components/schemas/InvalidField" },
+            "type": "array",
+            "title": "Errors",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": ["title", "status", "detail"],
+        "title": "Problem",
+        "description": "The body of an error response."
+      },
+      "ProductCreate": {
+        "properties": {
+          "name": { "$ref": "#/components/schemas/Name" },
+          "slug": { "$ref": "#/components/schemas/Slug" },
+          "description": {
+            "type": "string",
+            "maxLength": 5000,
+            "title": "Description",
+            "default": ""
+          },
+          "category_id": {
+            "anyOf": [{ "type": "string", "format": "uuid" }, { "type": "null" }],
+            "title": "Category Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": ["name", "slug"],
+        "title": "ProductCreate",
+        "description": "What a client sends to create a product."
+      },
+      "ProductRead": {
+        "properties": {
+          "id": { "type": "string", "format": "uuid", "title": "Id" },
+          "name": { "type": "string", "title": "Name" },
+          "slug": { "type": "string", "title": "Slug" },
+          "description": { "type": "string", "title": "Description" },
+          "category": {
+            "anyOf": [{ "$ref": "#/components/schemas/CategoryRead" }, { "type": "null" }]
+          },
+          "variants": {
+            "items": { "$ref": "#/components/schemas/VariantRead" },
+            "type": "array",
+            "title": "Variants"
+          },
+          "created_at": { "type": "string", "format": "date-time", "title": "Created At" }
+        },
+        "type": "object",
+        "required": ["id", "name", "slug", "description", "category", "variants", "created_at"],
+        "title": "ProductRead",
+        "description": "What the API returns. Only the fields listed here can ever leave it."
+      },
+      "ProductSort": {
+        "type": "string",
+        "enum": ["newest", "oldest", "name"],
+        "title": "ProductSort",
+        "description": "The members are strings, so they can be compared with and sent as text."
+      },
+      "ProductUpdate": {
+        "properties": {
+          "name": { "anyOf": [{ "$ref": "#/components/schemas/Name" }, { "type": "null" }] },
+          "slug": { "anyOf": [{ "$ref": "#/components/schemas/Slug" }, { "type": "null" }] },
+          "description": {
+            "anyOf": [{ "type": "string", "maxLength": 5000 }, { "type": "null" }],
+            "title": "Description"
+          },
+          "category_id": {
+            "anyOf": [{ "type": "string", "format": "uuid" }, { "type": "null" }],
+            "title": "Category Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "ProductUpdate",
+        "description": "What a client sends to change a product. Fields left out stay as they are."
+      },
+      "Quantity": { "type": "integer", "maximum": 99.0, "minimum": 1.0 },
+      "RefreshRequest": {
+        "properties": {
+          "refresh_token": { "type": "string", "maxLength": 100, "title": "Refresh Token" }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": ["refresh_token"],
+        "title": "RefreshRequest"
+      },
+      "Role": { "type": "string", "enum": ["customer", "staff"], "title": "Role" },
+      "SearchResults": {
+        "properties": {
+          "items": {
+            "items": { "$ref": "#/components/schemas/ProductRead" },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": ["items"],
+        "title": "SearchResults"
+      },
+      "Sku": { "type": "string", "maxLength": 50, "pattern": "^[A-Z0-9]+(-[A-Z0-9]+)*$" },
+      "Slug": { "type": "string", "maxLength": 200, "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+      "StockRead": {
+        "properties": {
+          "variant_id": { "type": "string", "format": "uuid", "title": "Variant Id" },
+          "on_hand": { "type": "integer", "title": "On Hand" },
+          "reserved": { "type": "integer", "title": "Reserved" },
+          "available": { "type": "integer", "title": "Available" }
+        },
+        "type": "object",
+        "required": ["variant_id", "on_hand", "reserved", "available"],
+        "title": "StockRead",
+        "description": "The numbers for the staff."
+      },
+      "StockUpdate": {
+        "properties": {
+          "on_hand": { "type": "integer", "maximum": 1000000.0, "minimum": 0.0, "title": "On Hand" }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": ["on_hand"],
+        "title": "StockUpdate"
+      },
+      "TokenPair": {
+        "properties": {
+          "access_token": { "type": "string", "title": "Access Token" },
+          "token_type": {
+            "type": "string",
+            "const": "bearer",
+            "title": "Token Type",
+            "default": "bearer"
+          },
+          "expires_in": { "type": "integer", "title": "Expires In" },
+          "refresh_token": { "type": "string", "title": "Refresh Token" }
+        },
+        "type": "object",
+        "required": ["access_token", "expires_in", "refresh_token"],
+        "title": "TokenPair",
+        "description": "The field names come from the OAuth2 standard."
+      },
+      "UploadCreate": {
+        "properties": { "format": { "$ref": "#/components/schemas/ImageFormat" } },
+        "type": "object",
+        "required": ["format"],
+        "title": "UploadCreate"
+      },
+      "UploadPermission": {
+        "properties": {
+          "image_id": { "type": "string", "format": "uuid", "title": "Image Id" },
+          "url": { "type": "string", "title": "Url" },
+          "fields": {
+            "additionalProperties": { "type": "string" },
+            "type": "object",
+            "title": "Fields"
+          }
+        },
+        "type": "object",
+        "required": ["image_id", "url", "fields"],
+        "title": "UploadPermission",
+        "description": "Send a form with these fields and the file, called `file`, to the address."
+      },
+      "UserCreate": {
+        "properties": {
+          "email": { "$ref": "#/components/schemas/Email" },
+          "password": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 12,
+            "format": "password",
+            "title": "Password",
+            "writeOnly": true
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": ["email", "password"],
+        "title": "UserCreate"
+      },
+      "UserRead": {
+        "properties": {
+          "id": { "type": "string", "format": "uuid", "title": "Id" },
+          "email": { "type": "string", "title": "Email" },
+          "role": { "$ref": "#/components/schemas/Role" },
+          "created_at": { "type": "string", "format": "date-time", "title": "Created At" }
+        },
+        "type": "object",
+        "required": ["id", "email", "role", "created_at"],
+        "title": "UserRead"
+      },
+      "VariantCreate": {
+        "properties": {
+          "sku": { "$ref": "#/components/schemas/Sku" },
+          "name": { "$ref": "#/components/schemas/Name" },
+          "price_minor": {
+            "type": "integer",
+            "maximum": 100000000.0,
+            "minimum": 0.0,
+            "title": "Price Minor"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": ["sku", "name", "price_minor"],
+        "title": "VariantCreate"
+      },
+      "VariantRead": {
+        "properties": {
+          "id": { "type": "string", "format": "uuid", "title": "Id" },
+          "sku": { "type": "string", "title": "Sku" },
+          "name": { "type": "string", "title": "Name" },
+          "price_minor": { "type": "integer", "title": "Price Minor" },
+          "currency": { "type": "string", "const": "EUR", "title": "Currency", "default": "EUR" }
+        },
+        "type": "object",
+        "required": ["id", "sku", "name", "price_minor"],
+        "title": "VariantRead"
+      }
+    },
+    "securitySchemes": {
+      "OAuth2PasswordBearer": {
+        "type": "oauth2",
+        "flows": { "password": { "scopes": {}, "tokenUrl": "auth/token" } }
+      }
+    }
+  }
+}

@@ -1,0 +1,3 @@
+# GitHub folds these files in a pull request, because nobody writes them by hand.
+src/shared/shop-api/generated/** linguist-generated
+src/shared/shop-api/openapi.json linguist-generated
