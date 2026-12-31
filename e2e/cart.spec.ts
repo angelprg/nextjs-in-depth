@@ -11,7 +11,7 @@ test("a customer sees the cart and its total, also in the header", async ({ page
   await logIn(page, customer);
 
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Cart");
-  await expect(page.getByRole("main").getByRole("listitem")).toContainText("2 × €109.00");
+  await expect(page.getByRole("main").getByRole("listitem")).toContainText("€109.00 each");
   await expect(page.getByText("Total €218.00")).toBeVisible();
   await expect(page.getByRole("link", { name: "Cart (2)" })).toBeVisible();
 });
@@ -23,4 +23,46 @@ test("the cart says when the shop has fewer pieces", async ({ page, request }) =
   await page.goto("/login?next=/cart");
   await logIn(page, customer);
   await expect(page.getByText(/^Only \d+ left$/)).toBeVisible();
+});
+
+test("a customer puts a product into the cart, and changes the quantity", async ({
+  page,
+  request,
+}) => {
+  await page.goto(`/login?next=/products/${DRESS.slug}`);
+  await logIn(page, await createCustomer(request));
+
+  await page.getByRole("button", { name: "Add to cart" }).click();
+  await expect(page.getByText("Please choose a size first.")).toBeVisible();
+  await page.getByText("M", { exact: true }).click();
+  await page.getByRole("button", { name: "Add to cart" }).click();
+  await expect(page.getByText("In your cart.")).toBeVisible();
+
+  await page.getByRole("link", { name: "Cart (1)" }).click();
+  await page.getByRole("button", { name: "One more" }).click();
+  await expect(page.getByText("Total €218.00")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Cart (2)" })).toBeVisible();
+
+  await page.getByRole("button", { name: "Remove" }).click();
+  await expect(page.getByText("Your cart is empty.")).toBeVisible();
+});
+
+test("the cart does not take more than 99 pieces", async ({ page, request }) => {
+  const customer = await createCustomer(request);
+  await fillCart(request, customer, { ...DRESS, quantity: 99 });
+  await page.goto("/login?next=/cart");
+  await logIn(page, customer);
+
+  await page.getByRole("button", { name: "One more" }).click();
+  await expect(page.getByRole("main").getByRole("alert")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Cart (99)" })).toBeVisible();
+});
+
+test("a stranger logs in first, and comes back to the product", async ({ page, request }) => {
+  await page.goto(`/products/${DRESS.slug}`);
+  await page.getByText("M", { exact: true }).click();
+  await page.getByRole("button", { name: "Add to cart" }).click();
+
+  await logIn(page, await createCustomer(request));
+  await expect(page).toHaveURL(`/products/${DRESS.slug}`);
 });
