@@ -42,7 +42,7 @@ The pull requests of a topic are stacked: each one starts from the branch before
 
 ## Architecture
 
-The project is one Next.js application. A Node.js process, called the Next.js server in this tutorial, turns the components in `src/app` into HTML. There are three pages inside one shared layout: the home page, the products and a size guide. Whatever is the same for everybody is rendered during the build and sent at once. The products come from the shop API for each request, and are streamed into the page when they are ready. Only the size finder also runs in the browser; everything else arrives there as finished HTML. The server refuses to start if a setting is missing or wrong.
+The project is one Next.js application. A Node.js process, called the Next.js server in this tutorial, turns the components in `src/app` into HTML. There are three pages inside one shared layout: the home page with the newest products, all products, and a size guide. Whatever is the same for everybody is rendered during the build and sent at once. The products come from the shop API for each request, and are streamed into the page when they are ready. Only the size finder also runs in the browser; everything else arrives there as finished HTML. The server refuses to start if a setting is missing or wrong.
 
 The shop API runs next to it in Docker, together with its database. `compose.yaml` takes it from its own repository, at a fixed commit. Its description of itself is saved here as a contract, and the TypeScript types are generated from that. CI fails if the three no longer belong together.
 
