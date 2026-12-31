@@ -165,6 +165,12 @@ GitHub Actions runs the same checks, the tests and a build on every pull request
 | [06: Styling with Tailwind CSS](https://github.com/angelprg/nextjs-in-depth/pull/6) | `06-styling-with-tailwind` | Utility classes, design tokens and what they cost |
 | [07: Typed settings](https://github.com/angelprg/nextjs-in-depth/pull/7) | `07-typed-settings` | Checking untrusted values with Zod, failing early, and keeping server code out of the browser |
 
+### 2. Contract and API client
+
+| Pull request | Branch | What it teaches |
+|---|---|---|
+| [08: The shop API in Docker Compose](https://github.com/angelprg/nextjs-in-depth/pull/8) | `08-shop-api-in-compose` | Using another repository at a fixed commit, and creating sample data through its public API |
+
 ## License
 
 [MIT](LICENSE)
