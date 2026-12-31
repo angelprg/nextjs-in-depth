@@ -226,6 +226,7 @@ GitHub Actions runs the same checks and the tests on every pull request. A secon
 | [20: Variant picker](https://github.com/angelprg/nextjs-in-depth/pull/20) | `20-variant-picker` | State and derived values, and why no effect is needed |
 | [21: Filters in the address](https://github.com/angelprg/nextjs-in-depth/pull/21) | `21-filters-in-the-url` | The address as state, and input that nobody can trust |
 | [22: Search while typing](https://github.com/angelprg/nextjs-in-depth/pull/22) | `22-search-while-typing` | **Problem:** an old answer replaces a new one |
+| [23: Transitions](https://github.com/angelprg/nextjs-in-depth/pull/23) | `23-transitions` | `useDeferredValue`, `useTransition`, and `use` |
 
 ## License
 
