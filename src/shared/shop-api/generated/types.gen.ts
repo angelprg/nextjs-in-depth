@@ -856,6 +856,36 @@ export type SearchProductsResponses = {
 
 export type SearchProductsResponse = SearchProductsResponses[keyof SearchProductsResponses];
 
+export type ReadProductBySlugData = {
+    body?: never;
+    path: {
+        /**
+         * Slug
+         */
+        slug: string;
+    };
+    query?: never;
+    url: '/products/by-slug/{slug}';
+};
+
+export type ReadProductBySlugErrors = {
+    /**
+     * The request is not valid
+     */
+    422: Problem;
+};
+
+export type ReadProductBySlugError = ReadProductBySlugErrors[keyof ReadProductBySlugErrors];
+
+export type ReadProductBySlugResponses = {
+    /**
+     * Successful Response
+     */
+    200: ProductRead;
+};
+
+export type ReadProductBySlugResponse = ReadProductBySlugResponses[keyof ReadProductBySlugResponses];
+
 export type DeleteProductData = {
     body?: never;
     path: {
