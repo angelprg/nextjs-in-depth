@@ -4,7 +4,7 @@ export default defineConfig({
   // Makes `@/shared/...` work in tests as well, with the paths from tsconfig.json.
   resolve: { tsconfigPaths: true },
   test: {
-    include: ["src/**/*.test.{ts,tsx}"],
+    include: ["*.test.ts", "src/**/*.test.{ts,tsx}"],
     // Tests must not depend on the settings of whoever runs them.
     env: {
       SHOP_API_URL: "http://shop.test",

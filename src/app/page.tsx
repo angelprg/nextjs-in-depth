@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { HomeSections } from "@/catalog/home-sections";
+import { HomeSections } from "@/catalog";
 import { Button } from "@/shared/ui/button";
 
 export default function HomePage() {

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { ProductDetails } from "@/catalog/product-details";
-import { findProduct } from "@/catalog/products";
+import { findProduct, ProductDetails } from "@/catalog";
 
 export async function generateMetadata({
   params,

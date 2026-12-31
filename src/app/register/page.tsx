@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { RegistrationForm } from "@/session/registration-form";
+import { RegistrationForm } from "@/session";
 
 export const metadata: Metadata = { title: "Create an account" };
 

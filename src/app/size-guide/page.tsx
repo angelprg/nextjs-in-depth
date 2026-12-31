@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { SizeFinder } from "@/catalog/size-guide/size-finder";
-import { sizes } from "@/catalog/size-guide/sizes";
+import { SizeFinder, sizes } from "@/catalog";
 import { Tab, TabList, TabPanel, Tabs } from "@/shared/ui/tabs";
 
 export const metadata: Metadata = {
