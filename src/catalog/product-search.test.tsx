@@ -40,7 +40,7 @@ it("shows what was found", async () => {
   expect(screen.getByRole("link", { name: "Wool Cardigan" })).toBeDefined();
 });
 
-it.fails("shows the answer to the last question, no matter which one arrives last", async () => {
+it("shows the answer to the last question, no matter which one arrives last", async () => {
   render(<ProductSearch />);
   await type("wool");
   await type("wool shorts");

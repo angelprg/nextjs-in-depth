@@ -2,7 +2,7 @@ import Link from "next/link";
 import { type ReactNode, Suspense } from "react";
 import { FailureBoundary } from "@/shared/failure";
 import { listCategories } from "./categories";
-import { addressOf } from "./filters";
+import { addressOf } from "./list-address";
 import { ProductGrid } from "./product-grid";
 import { ProductGridSkeleton } from "./product-grid-skeleton";
 import { listProducts } from "./products";

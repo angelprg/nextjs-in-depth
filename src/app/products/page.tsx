@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { FilterForm } from "@/catalog/filter-form";
-import { addressOf, parseFilters } from "@/catalog/filters";
+import { parseFilters } from "@/catalog/filters";
+import { addressOf } from "@/catalog/list-address";
 import { ProductGridSkeleton } from "@/catalog/product-grid-skeleton";
 import { ProductList } from "@/catalog/product-list";
 

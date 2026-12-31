@@ -1,5 +1,6 @@
 import { expect, it } from "vitest";
-import { addressOf, parseFilters } from "./filters";
+import { parseFilters } from "./filters";
+import { addressOf } from "./list-address";
 
 it("reads filters from the address", () => {
   expect(parseFilters({ category: "shirts", sort: "name", min: "20", max: "" })).toEqual({
@@ -26,7 +27,7 @@ it("exchanges limits that are the wrong way round", () => {
 });
 
 it("writes only what differs from the plain list", () => {
-  expect(addressOf({ sort: "newest", min: undefined })).toBe("/products");
+  expect(addressOf({ sort: "newest", min: undefined, max: "" })).toBe("/products");
   expect(addressOf({ category: "shirts", min: 20 })).toBe("/products?category=shirts&min=20");
 });
 

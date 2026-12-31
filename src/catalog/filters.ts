@@ -32,15 +32,3 @@ export type Filters = z.infer<typeof Filters>;
 /** From the part of the address after the question mark. */
 export const parseFilters = (searchParams: Record<string, string | string[] | undefined>) =>
   Filters.parse(searchParams);
-
-/**
- * The address of the product list with these filters. Without the defaults, because equal
- * lists should have equal addresses.
- */
-export function addressOf(filters: Partial<Filters>) {
-  const query = new URLSearchParams();
-  for (const [name, value] of Object.entries<string | number | undefined>(filters)) {
-    if (value !== undefined && value !== "newest") query.set(name, String(value));
-  }
-  return query.size > 0 ? (`/products?${query.toString()}` as const) : "/products";
-}
