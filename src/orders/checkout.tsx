@@ -42,9 +42,8 @@ export function Checkout({ canOrder, children }: Props) {
     return (
       <div role="status">
         <p className="text-xl">Thank you. We have your order.</p>
-        <p className="mt-2 text-muted">Number {state.orderId}</p>
         <p className="mt-6">
-          <Link href="/products">Continue shopping</Link>
+          <Link href={`/orders/${state.orderId}`}>Look at your order</Link>
         </p>
       </div>
     );

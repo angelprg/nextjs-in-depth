@@ -5,6 +5,8 @@ import type {
   ListCategoriesResponses,
   ListImagesData,
   ListImagesResponses,
+  ListOrdersData,
+  ListOrdersResponses,
   ListProductsData,
   ListProductsResponses,
   LogInData,
@@ -19,6 +21,8 @@ import type {
   ReadCartResponses,
   ReadCurrentUserData,
   ReadCurrentUserResponses,
+  ReadOrderData,
+  ReadOrderResponses,
   ReadProductBySlugData,
   ReadProductBySlugResponses,
   ReadProductData,
@@ -39,6 +43,8 @@ import type {
 export interface Endpoints {
   "GET /cart": { input: ReadCartData; output: ReadCartResponses };
   "GET /categories": { input: ListCategoriesData; output: ListCategoriesResponses };
+  "GET /orders": { input: ListOrdersData; output: ListOrdersResponses };
+  "GET /orders/{order_id}": { input: ReadOrderData; output: ReadOrderResponses };
   "GET /products": { input: ListProductsData; output: ListProductsResponses };
   "GET /products/by-slug/{slug}": {
     input: ReadProductBySlugData;
