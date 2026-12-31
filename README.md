@@ -42,7 +42,7 @@ The pull requests of a topic are stacked: each one starts from the branch before
 
 ## Architecture
 
-The project is one Next.js application. A Node.js process, called the Next.js server in this tutorial, turns the components in `src/app` into HTML. There are three pages inside one shared layout: the home page, the products and a size guide. The products come from the shop API and are kept for a minute. Only the size finder also runs in the browser; everything else arrives there as finished HTML. The server refuses to start if a setting is missing or wrong.
+The project is one Next.js application. A Node.js process, called the Next.js server in this tutorial, turns the components in `src/app` into HTML. There are three pages inside one shared layout: the home page, the products and a size guide. Whatever is the same for everybody is rendered during the build and sent at once. The products come from the shop API for each request, and are streamed into the page when they are ready. Only the size finder also runs in the browser; everything else arrives there as finished HTML. The server refuses to start if a setting is missing or wrong.
 
 The shop API runs next to it in Docker, together with its database. `compose.yaml` takes it from its own repository, at a fixed commit. Its description of itself is saved here as a contract, and the TypeScript types are generated from that. CI fails if the three no longer belong together.
 
@@ -121,7 +121,7 @@ pnpm dev
 
 Open <http://localhost:3000>.
 
-To see what visitors would get, build the application and start the result. The build needs the shop API, because it renders the products:
+To see what visitors would get, build the application and start the result:
 
 ```bash
 pnpm build
@@ -217,6 +217,7 @@ GitHub Actions runs the same checks and the tests on every pull request. A secon
 |---|---|---|
 | [13: Product list](https://github.com/angelprg/nextjs-in-depth/pull/13) | `13-product-list` | Async server components, `use cache`, and a type of our own at the border |
 | [14: End-to-end tests](https://github.com/angelprg/nextjs-in-depth/pull/14) | `14-end-to-end-tests` | Tests in a real browser, locators, and what a tool can say about accessibility |
+| [15: Streaming](https://github.com/angelprg/nextjs-in-depth/pull/15) | `15-streaming` | Suspense, partial prerendering, and placeholders with the right shape |
 
 ## License
 

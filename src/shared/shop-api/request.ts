@@ -1,4 +1,5 @@
 import "server-only";
+import { setTimeout } from "node:timers/promises";
 import { readSettings } from "../settings";
 import type { Endpoint, InputArguments, Output } from "./endpoints";
 import type { Problem as ProblemBody } from "./generated";
@@ -24,6 +25,8 @@ export async function request<Name extends Endpoint>(
 ): Promise<Result<Output<Name>>> {
   const [method = "GET", template = "/"] = endpoint.split(" ");
   const { path, query, body } = (input ?? {}) as AnyInput;
+  const { shopApiDelayMs } = readSettings();
+  if (shopApiDelayMs > 0) await setTimeout(shopApiDelayMs);
 
   let response: Response;
   try {
