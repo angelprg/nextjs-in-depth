@@ -1,9 +1,12 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-for (const path of ["/", "/products", "/size-guide"]) {
+for (const path of ["/", "/products", "/products/wool-midi-dress", "/size-guide"]) {
   test(`axe finds no problems on ${path}`, async ({ page }) => {
     await page.goto(path);
+    // Parts of the page may still be on their way. We want to check the finished one.
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await expect(page.getByText(/^Loading/)).toHaveCount(0);
 
     const { violations } = await new AxeBuilder({ page }).analyze();
 
