@@ -8,6 +8,7 @@ for (const path of [
   "/products/wool-midi-dress",
   "/size-guide",
   "/register",
+  "/login",
 ]) {
   test(`axe finds no problems on ${path}`, async ({ page }) => {
     await page.goto(path);

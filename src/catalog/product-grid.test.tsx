@@ -20,12 +20,10 @@ const fetchMock = vi.fn((address: URL) => {
 });
 
 beforeEach(() => {
-  vi.stubEnv("SHOP_API_URL", "http://shop.test");
   vi.stubGlobal("fetch", fetchMock);
 });
 
 afterEach(() => {
-  vi.unstubAllEnvs();
   vi.unstubAllGlobals();
   fetchMock.mockClear();
 });

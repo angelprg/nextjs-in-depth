@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState, useEffect, useRef } from "react";
 import { Button } from "@/shared/ui/button";
 import { TextField } from "@/shared/ui/field";
@@ -15,7 +16,11 @@ export function RegistrationForm() {
   }, [state]);
 
   if (state.step === "done") {
-    return <p role="status">Your account for {state.email} is ready.</p>;
+    return (
+      <p role="status">
+        Your account for {state.email} is ready. <Link href="/login">Log in</Link>
+      </p>
+    );
   }
 
   return (

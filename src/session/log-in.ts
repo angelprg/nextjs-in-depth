@@ -1,0 +1,32 @@
+"use server";
+
+import { redirect } from "next/navigation";
+import { z } from "zod";
+import { request } from "@/shared/shop-api/request";
+import { messageFor } from "@/shared/shop-api/result";
+import { startSession } from "./session";
+
+// No rules for the password. They may have been different when the account was created.
+const Login = z.object({ email: z.string().min(1), password: z.string().min(1) });
+
+export interface LoginState {
+  email?: string;
+  error?: string;
+}
+
+export async function logIn(_previous: LoginState, form: FormData): Promise<LoginState> {
+  const input = Login.safeParse(Object.fromEntries(form));
+  if (!input.success) return { error: "Please write your email address and your password." };
+
+  const { email, password } = input.data;
+  const result = await request("POST /auth/token", { body: { username: email, password } });
+  if (!result.ok) {
+    const { problem } = result;
+    // Here, "not logged in" means that the address or the password is wrong.
+    const error = problem.kind === "not-logged-in" ? problem.detail : messageFor(problem);
+    return { email, error };
+  }
+
+  await startSession(result.data);
+  redirect("/");
+}
