@@ -47,6 +47,7 @@ The project is one Next.js application. A Node.js process, called the Next.js se
 | Path | Purpose |
 |---|---|
 | `src/app/` | The pages of the shop. The folders become the addresses |
+| `src/app/globals.css` | The design tokens: colours and font |
 | `src/shared/` | Parts that belong to no single page |
 | `next.config.ts` | Settings of Next.js |
 | `tsconfig.json` | Settings of TypeScript |
@@ -135,6 +136,7 @@ GitHub Actions runs the same checks, the tests and a build on every pull request
 | [03: Pages and layouts](https://github.com/angelprg/nextjs-in-depth/pull/3) | `03-pages-and-layouts` | How folders become addresses, and why a layout stays when the page changes |
 | [04: Tests and continuous integration](https://github.com/angelprg/nextjs-in-depth/pull/4) | `04-tests-and-ci` | Testing plain functions with Vitest, and checks on a clean machine for every pull request |
 | [05: Server and client components](https://github.com/angelprg/nextjs-in-depth/pull/5) | `05-server-and-client-components` | What runs where, what is sent to the browser, and hydration |
+| [06: Styling with Tailwind CSS](https://github.com/angelprg/nextjs-in-depth/pull/6) | `06-styling-with-tailwind` | Utility classes, design tokens and what they cost |
 
 ## License
 

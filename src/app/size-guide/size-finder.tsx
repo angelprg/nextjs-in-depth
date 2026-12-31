@@ -9,11 +9,12 @@ export function SizeFinder({ sizes }: { sizes: Size[] }) {
   const [text, setText] = useState("");
 
   return (
-    <p>
+    <p className="mt-8 flex flex-wrap items-center gap-3">
       <label>
         Your chest in cm{" "}
         <input
           type="number"
+          className="ml-2 w-28 rounded-md border border-muted bg-surface px-3 py-2"
           value={text}
           onChange={(event) => {
             setText(event.target.value);
@@ -21,7 +22,7 @@ export function SizeFinder({ sizes }: { sizes: Size[] }) {
         />
       </label>{" "}
       {/* Screen readers read an `output` aloud when its content changes. */}
-      <output>{answer(sizes, text)}</output>
+      <output className="font-medium">{answer(sizes, text)}</output>
     </p>
   );
 }

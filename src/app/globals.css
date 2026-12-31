@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+/* The design of the shop in one place. Each value creates classes: `--color-accent` gives
+   `text-accent`, `bg-accent`, `border-accent` and more. */
+@theme {
+  /* Named by purpose, not by colour, so that dark mode can later change the values. */
+  --color-canvas: #fafaf8;
+  --color-surface: #ffffff;
+  --color-ink: #1f1f1c;
+  --color-muted: #5c5c57;
+  --color-line: #e2e2dc;
+  --color-accent: #0f6b4f;
+
+  /* The font of the visitor's system. It looks familiar and needs no download. */
+  --font-sans: system-ui, sans-serif;
+}
+
+/* Defaults for plain HTML elements. Classes always win over this layer. */
+@layer base {
+  a {
+    @apply text-accent underline underline-offset-4;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+}

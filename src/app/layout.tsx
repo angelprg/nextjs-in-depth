@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import { SiteFooter } from "@/shared/site-footer";
 import { SiteHeader } from "@/shared/site-header";
 
+import "./globals.css";
+
 export const metadata: Metadata = {
   // A page that sets the title "Size guide" gets "Size guide | Shop".
   title: { default: "Shop", template: "%s | Shop" },
@@ -13,9 +15,9 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en">
-      <body>
+      <body className="flex min-h-dvh flex-col bg-canvas text-ink">
         <SiteHeader />
-        <main>{children}</main>
+        <main className="mx-auto w-full max-w-5xl grow px-4 py-12">{children}</main>
         <SiteFooter />
       </body>
     </html>
