@@ -1,29 +1,28 @@
 import Link from "next/link";
-import { Button } from "@/shared/ui/button";
+import { HandOver } from "@/shared/hand-over";
+import { EndlessList } from "./endless-list";
 import type { Filters } from "./filters";
 import { addressOf } from "./list-address";
-import { ProductGrid } from "./product-grid";
+import { productPagesQuery } from "./product-pages";
 import { listProducts } from "./products";
 
+/** The server sends the first page, and the browser continues from there. */
 export async function ProductList({ filters }: { filters: Filters }) {
-  const { products, nextCursor } = await listProducts(filters);
-  if (products.length === 0) return <p>Nothing matches these filters.</p>;
+  const first = await listProducts(filters);
 
   return (
-    <>
-      <ProductGrid products={products} />
-      <nav aria-label="Pages" className="mt-10 flex gap-3">
-        {filters.cursor && (
-          <Button as={Link} look="secondary" href={addressOf({ ...filters, cursor: undefined })}>
-            First page
-          </Button>
-        )}
-        {nextCursor && (
-          <Button as={Link} look="secondary" href={addressOf({ ...filters, cursor: nextCursor })}>
-            Next page
-          </Button>
-        )}
-      </nav>
-    </>
+    <HandOver
+      fill={(client) => {
+        const { queryKey } = productPagesQuery(filters);
+        client.setQueryData(queryKey, { pages: [first], pageParams: [filters.cursor] });
+      }}
+    >
+      {filters.cursor && (
+        <p className="mb-6">
+          <Link href={addressOf({ ...filters, cursor: undefined })}>To the beginning</Link>
+        </p>
+      )}
+      <EndlessList filters={filters} />
+    </HandOver>
   );
 }

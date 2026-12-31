@@ -17,12 +17,13 @@ test("filters are part of the address and survive a reload", async ({ page }) =>
   await expect(page.getByLabel("To €")).toHaveValue("50");
 });
 
-test("the next page shows other products", async ({ page }) => {
+test("the address of the next page shows other products", async ({ page }) => {
   await page.goto("/products?sort=name");
   await expect(page.locator(products).first()).toContainText("Cotton Blazer");
 
-  await page.getByRole("link", { name: "Next page" }).click();
-  await expect(page.getByRole("link", { name: "First page" })).toBeVisible();
+  const next = await page.getByRole("link", { name: "Show more" }).getAttribute("href");
+  await page.goto(next ?? "");
+  await expect(page.getByRole("link", { name: "To the beginning" })).toBeVisible();
   await expect(page.getByText("Cotton Blazer")).toHaveCount(0);
 });
 
