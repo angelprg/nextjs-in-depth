@@ -53,6 +53,7 @@ The shop API runs next to it in Docker, together with its database. `compose.yam
 | `src/app/api/` | Addresses for our own scripts in the browser, which cannot reach the shop API |
 | `src/catalog/` | Everything about products |
 | `src/shared/` | Parts that belong to no single page, and the settings |
+| `src/shared/ui/` | Our own components, such as buttons. They know nothing about a shop |
 | `src/shared/money.ts`, `src/shared/brand.ts` | Prices and ids that cannot be mixed up |
 | `src/shared/shop-api/request.ts` | Sends every request to the shop API, and knows the type of each answer |
 | `src/shared/shop-api/result.ts` | What a request returns: an answer or a problem |
