@@ -250,6 +250,7 @@ GitHub Actions runs the same checks and the tests on every pull request. A secon
 | [33: Registration](https://github.com/angelprg/nextjs-in-depth/pull/33) | `33-registration` | Server actions, `useActionState`, and a form that works without JavaScript |
 | [34: Login](https://github.com/angelprg/nextjs-in-depth/pull/34) | `34-login` | Where tokens belong, cookies in detail, and encryption that also proves something |
 | [35: Module boundaries](https://github.com/angelprg/nextjs-in-depth/pull/35) | `35-module-boundaries` | What a module offers to others, and rules that a computer checks |
+| [36: Protected pages](https://github.com/angelprg/nextjs-in-depth/pull/36) | `36-protected-pages` | Why a check belongs to the data, and a door that is easy to forget |
 
 ## License
 
