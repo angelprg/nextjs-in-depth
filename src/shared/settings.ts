@@ -6,11 +6,15 @@ import { z } from "zod";
 const Environment = z.object({
   SHOP_API_URL: z.url({ protocol: /^https?$/, error: "Must be a web address" }),
   // Settings are always texts. `coerce` turns "300" into 300.
+  // `openssl rand -base64 32` writes 32 random bytes as 44 characters.
+  SESSION_SECRET: z.base64().length(44, { error: "Must be 32 bytes in Base64" }),
   SHOP_API_DELAY_MS: z.coerce.number().int().min(0).default(0),
 });
 
 export interface Settings {
   shopApiUrl: string;
+  /** Whoever knows it can read and write sessions. */
+  sessionSecret: Buffer;
   /** Extra waiting time for each request, to see on a laptop what distance does. */
   shopApiDelayMs: number;
 }
@@ -26,6 +30,7 @@ export function readSettings(
 
   return {
     shopApiUrl: result.data.SHOP_API_URL,
+    sessionSecret: Buffer.from(result.data.SESSION_SECRET, "base64"),
     shopApiDelayMs: result.data.SHOP_API_DELAY_MS,
   };
 }
