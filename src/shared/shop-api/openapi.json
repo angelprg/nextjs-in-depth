@@ -296,6 +296,41 @@
         }
       }
     },
+    "/products/by-slug/{slug}": {
+      "get": {
+        "tags": ["products"],
+        "summary": "Read Product By Slug",
+        "description": "For websites, whose addresses contain the slug and not the id.",
+        "operationId": "read_product_by_slug_products_by_slug__slug__get",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 200,
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+              "title": "Slug"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ProductRead" } }
+            }
+          },
+          "422": {
+            "description": "The request is not valid",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Problem" } }
+            }
+          }
+        }
+      }
+    },
     "/products/{product_id}": {
       "get": {
         "tags": ["products"],

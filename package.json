@@ -16,7 +16,7 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "typecheck": "next typegen && tsc",
-    "lint": "eslint --max-warnings 0",
+    "lint": "next typegen && eslint --max-warnings 0",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },
