@@ -1,0 +1,56 @@
+import type {
+  ListCategoriesData,
+  ListCategoriesResponses,
+  ListProductsData,
+  ListProductsResponses,
+  ReadAvailabilityData,
+  ReadAvailabilityResponses,
+  ReadProductData,
+  ReadProductResponses,
+  RegisterData,
+  RegisterResponses,
+  SearchProductsData,
+  SearchProductsResponses,
+} from "./generated";
+
+/** Every part of the shop API that we use: what goes in, and what comes out. */
+export interface Endpoints {
+  "GET /categories": { input: ListCategoriesData; output: ListCategoriesResponses };
+  "GET /products": { input: ListProductsData; output: ListProductsResponses };
+  "GET /products/search": { input: SearchProductsData; output: SearchProductsResponses };
+  "GET /products/{product_id}": { input: ReadProductData; output: ReadProductResponses };
+  "GET /stock": { input: ReadAvailabilityData; output: ReadAvailabilityResponses };
+  "POST /users": { input: RegisterData; output: RegisterResponses };
+}
+
+export type Endpoint = keyof Endpoints;
+
+/**
+ * What the caller has to give: the generated type without `url`, and without the parts
+ * this endpoint does not have. The generator marks those as `never`.
+ */
+export type Input<Name extends Endpoint> = {
+  [
+    Part in keyof Endpoints[Name]["input"] as Part extends "url"
+      ? never
+      : [Endpoints[Name]["input"][Part]] extends [undefined]
+        ? never
+        : Part
+  ]: Endpoints[Name]["input"][Part];
+};
+
+/** The body of a successful answer. Status 204 has none, which the generator calls `void`. */
+export type Output<Name extends Endpoint> = Endpoints[Name]["output"] extends infer Responses
+  ? Responses[keyof Responses]
+  : never;
+
+/**
+ * The arguments after the endpoint: none if it has no input, and an optional one if
+ * everything in the input is optional. To find that out, we make everything optional once
+ * more, and see whether that changed something.
+ */
+export type InputArguments<Name extends Endpoint> = [keyof Input<Name>] extends [never]
+  ? []
+  : Partial<Input<Name>> extends Input<Name>
+    ? [input?: Input<Name>]
+    : [input: Input<Name>];
