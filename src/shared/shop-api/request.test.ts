@@ -7,14 +7,12 @@ vi.mock("server-only", () => ({}));
 const fetchMock = vi.fn<typeof fetch>();
 
 beforeEach(() => {
-  vi.stubEnv("SHOP_API_URL", "http://shop.test");
   vi.stubGlobal("fetch", fetchMock);
   // A new one for each call, because the body of a response can only be read once.
   fetchMock.mockImplementation(() => Promise.resolve(Response.json({})));
 });
 
 afterEach(() => {
-  vi.unstubAllEnvs();
   vi.unstubAllGlobals();
   fetchMock.mockReset();
 });
@@ -83,4 +81,14 @@ it.each([
 it("throws when the shop API cannot be reached", async () => {
   fetchMock.mockRejectedValue(new TypeError("fetch failed"));
   await expect(request("GET /products")).rejects.toThrow("did not reach the shop API");
+});
+
+it("sends a login as a form, which its standard prescribes", async () => {
+  fetchMock.mockResolvedValue(Response.json({}));
+  await request("POST /auth/token", { body: { username: "ana@example.com", password: "a&b" } });
+
+  const { body } = fetchMock.mock.lastCall?.[1] ?? {};
+  // `fetch` sets the right Content-Type for this kind of body.
+  expect(body).toBeInstanceOf(URLSearchParams);
+  expect((body as URLSearchParams).toString()).toBe("username=ana%40example.com&password=a%26b");
 });

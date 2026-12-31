@@ -34,8 +34,7 @@ export async function request<Name extends Endpoint>(
   try {
     response = await fetch(addressOf(template, path, query), {
       method,
-      headers: body === undefined ? {} : { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
+      ...encode(endpoint, body),
       // Without a limit, a shop API that hangs would make our pages hang as well.
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });
@@ -56,6 +55,14 @@ export async function request<Name extends Endpoint>(
     : undefined;
   if (!problem) throw new ShopApiError(`${endpoint} answered with ${String(response.status)}`);
   return { ok: false, problem };
+}
+
+function encode(endpoint: Endpoint, body: unknown): RequestInit {
+  if (body === undefined) return {};
+  // The standard OAuth2 wants a form here. Everything else is JSON.
+  if (endpoint === "POST /auth/token")
+    return { body: new URLSearchParams(body as Record<string, string>) };
+  return { headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) };
 }
 
 function addressOf(template: string, path: AnyInput["path"] = {}, query: AnyInput["query"] = {}) {
