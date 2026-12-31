@@ -56,6 +56,7 @@ The shop API runs next to it in Docker, together with its database. `compose.yam
 | `src/catalog/` | Everything about products |
 | `src/session/` | Accounts, login and logout, and requests to the shop API as a customer |
 | `src/cart/` | The cart of a customer, and the cart of a visitor |
+| `src/inventory/` | How many pieces are left |
 | `src/orders/` | The checkout, and the orders of a customer |
 | `boundaries.mjs` | Which of these modules may use which |
 | `src/shared/` | Parts that belong to no single page, and the settings |

@@ -7,7 +7,8 @@
 const MODULES = {
   catalog: [],
   session: [],
-  cart: ["catalog", "session"],
+  inventory: ["catalog"],
+  cart: ["catalog", "inventory", "session"],
   orders: ["cart", "session"],
 };
 

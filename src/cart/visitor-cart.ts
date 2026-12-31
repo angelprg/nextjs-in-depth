@@ -2,10 +2,10 @@ import "server-only";
 import { cookies } from "next/headers";
 import { z } from "zod";
 import { findProduct } from "@/catalog";
+import { readStock } from "@/inventory";
 import type { VariantId } from "@/shared/brand";
 import { cents } from "@/shared/money";
-import { request } from "@/shared/shop-api/request";
-import { dataOf, type Result } from "@/shared/shop-api/result";
+import type { Result } from "@/shared/shop-api/result";
 import { type Cart, type CartLine, type CartStore, type Item, MAX_QUANTITY, toCart } from "./cart";
 
 const COOKIE = "cart";
@@ -97,15 +97,14 @@ async function save(entries: Item[]): Promise<Result<Cart>> {
 async function complete(entries: Item[]): Promise<Cart> {
   if (entries.length === 0) return toCart([]);
   const [stock, ...lines] = await Promise.all([
-    request("GET /stock", { query: { variant_id: entries.map(({ variantId }) => variantId) } }),
+    readStock(entries.map(({ variantId }) => variantId)),
     ...entries.map(toLine),
   ]);
-  const available = new Map(dataOf(stock).map((entry) => [entry.variant_id, entry.available]));
 
   return toCart(
     lines
       .filter((line) => line !== undefined)
-      .map((line) => ({ ...line, available: available.get(line.variantId) ?? 0 })),
+      .map((line) => ({ ...line, available: stock.get(line.variantId) ?? 0 })),
   );
 }
 
