@@ -1,7 +1,14 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-for (const path of ["/", "/products", "/search", "/products/wool-midi-dress", "/size-guide"]) {
+for (const path of [
+  "/",
+  "/products",
+  "/search",
+  "/products/wool-midi-dress",
+  "/size-guide",
+  "/register",
+]) {
   test(`axe finds no problems on ${path}`, async ({ page }) => {
     await page.goto(path);
     // Parts of the page may still be on their way. We want to check the finished one.
