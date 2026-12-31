@@ -1,5 +1,6 @@
 // What the scripts share: using the shop API as a member of the staff.
-import { execFileSync } from "node:child_process";
+import { execFile } from "node:child_process";
+import { promisify } from "node:util";
 
 export const API = process.env.SHOP_API_URL ?? "http://localhost:8000";
 
@@ -20,7 +21,9 @@ export async function logInAsStaff(): Promise<Call> {
 
   // The API has no endpoint for this on purpose. It is a command on its server.
   const command = ["compose", "exec", "-T", "api", "python", "-m", "shop.make_staff", STAFF.email];
-  execFileSync("docker", command);
+  // Not `execFileSync`. It stops everything here, and then nobody notices that the API has closed
+  // a connection in the meantime. The next request would use it, and fail.
+  await promisify(execFile)("docker", command);
 
   const login = await fetch(`${API}/auth/token`, {
     method: "POST",

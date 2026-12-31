@@ -56,6 +56,7 @@ The shop API runs next to it in Docker, together with its database. `compose.yam
 | `src/catalog/` | Everything about products |
 | `src/session/` | Accounts, login and logout, and requests to the shop API as a customer |
 | `src/cart/` | The cart of a customer, and the cart of a visitor |
+| `src/inventory/` | How many pieces are left |
 | `src/orders/` | The checkout, and the orders of a customer |
 | `boundaries.mjs` | Which of these modules may use which |
 | `src/shared/` | Parts that belong to no single page, and the settings |
@@ -277,6 +278,12 @@ GitHub Actions runs the same checks and the tests on every pull request. A secon
 | [49: Order sent twice](https://github.com/angelprg/nextjs-in-depth/pull/49) | `49-order-sent-twice` | **Problem:** a lost answer leads to a second order |
 | [50: Idempotent checkout](https://github.com/angelprg/nextjs-in-depth/pull/50) | `50-idempotent-checkout` | `Idempotency-Key` from the browser to the shop API |
 | [51: Order pages](https://github.com/angelprg/nextjs-in-depth/pull/51) | `51-order-pages` | Handling every state of an order |
+
+### 7. Live data with React Query
+
+| Pull request | Branch | What it teaches |
+|---|---|---|
+| [52: Polling by hand](https://github.com/angelprg/nextjs-in-depth/pull/52) | `52-polling-by-hand` | **Problem:** duplicate requests, stale answers and forgotten timers |
 
 ## License
 
