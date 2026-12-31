@@ -42,7 +42,7 @@ The pull requests of a topic are stacked: each one starts from the branch before
 
 ## Architecture
 
-The project is one Next.js application. A Node.js process, called the Next.js server in this tutorial, turns the components in `src/app` into HTML. There are two pages, the home page and a size guide, inside one shared layout.
+The project is one Next.js application. A Node.js process, called the Next.js server in this tutorial, turns the components in `src/app` into HTML. There are two pages, the home page and a size guide, inside one shared layout. Only the size finder also runs in the browser; everything else arrives there as finished HTML.
 
 | Path | Purpose |
 |---|---|
@@ -52,7 +52,7 @@ The project is one Next.js application. A Node.js process, called the Next.js se
 | `tsconfig.json` | Settings of TypeScript |
 | `eslint.config.mjs` | The rules for finding likely mistakes |
 | `prettier.config.mjs` | The layout of the code |
-| `vitest.config.ts` | Settings of the tests, which are next to the code in files named `*.test.ts` |
+| `vitest.config.ts` | Settings of the tests, which are next to the code in files named `*.test.ts` or `*.test.tsx` |
 | `.github/workflows/ci.yml` | The checks GitHub runs on every pull request |
 | `package.json` | Dependencies and the commands to work with the project |
 | `pnpm-lock.yaml` | The exact version of every dependency |
