@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { request, requestWithToken } from "./request";
+import { request, requestAs } from "./request";
 import { ShopApiError } from "./result";
 
 vi.mock("server-only", () => ({}));
@@ -93,8 +93,20 @@ it("sends a login as a form, which its standard prescribes", async () => {
   expect((body as URLSearchParams).toString()).toBe("username=ana%40example.com&password=a%26b");
 });
 
+it("sends the address of a visitor together with our secret", async () => {
+  await requestAs({ clientAddress: "203.0.113.7" }, "GET /categories");
+  expect(fetchMock.mock.lastCall?.[1]?.headers).toEqual({
+    "X-Client-Address": "203.0.113.7",
+    "X-Storefront-Secret": "x".repeat(32),
+  });
+
+  // The secret is only for requests that need it.
+  await requestAs({ clientAddress: undefined }, "GET /categories");
+  expect(fetchMock.mock.lastCall?.[1]?.headers).toEqual({});
+});
+
 it("sends the token of a user, and none without one", async () => {
-  await requestWithToken("abc", "GET /users/me");
+  await requestAs({ accessToken: "abc" }, "GET /users/me");
   expect(fetchMock.mock.lastCall?.[1]?.headers).toEqual({ Authorization: "Bearer abc" });
 
   await request("GET /categories");

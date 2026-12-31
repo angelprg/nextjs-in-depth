@@ -1,6 +1,6 @@
 import "server-only";
 import type { Endpoint, InputArguments, Output } from "@/shared/shop-api/endpoints";
-import { requestWithToken } from "@/shared/shop-api/request";
+import { requestAs } from "@/shared/shop-api/request";
 import type { Result } from "@/shared/shop-api/result";
 import { freshSession } from "./fresh-session";
 
@@ -13,5 +13,5 @@ export async function requestAsUser<Name extends Endpoint>(
   if (!session) {
     return { ok: false, problem: { kind: "not-logged-in", detail: "There is no session." } };
   }
-  return requestWithToken(session.accessToken, endpoint, ...input);
+  return requestAs({ accessToken: session.accessToken }, endpoint, ...input);
 }

@@ -255,6 +255,7 @@ GitHub Actions runs the same checks and the tests on every pull request. A secon
 | [38: Parallel refresh](https://github.com/angelprg/nextjs-in-depth/pull/38) | `38-parallel-refresh` | **Problem:** three tabs at once end the session |
 | [39: Sessions in Redis](https://github.com/angelprg/nextjs-in-depth/pull/39) | `39-redis-sessions` | Sessions on the server, and a lock for all processes |
 | [40: Login limit behind a server](https://github.com/angelprg/nextjs-in-depth/pull/40) | `40-login-limit-behind-a-server` | **Problem:** a stranger can lock the owner out |
+| [41: Client address](https://github.com/angelprg/nextjs-in-depth/pull/41) | `41-client-address` | Which address in a header is true, and why it depends on the installation |
 
 ## License
 

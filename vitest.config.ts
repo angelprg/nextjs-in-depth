@@ -10,6 +10,7 @@ export default defineConfig({
       SHOP_API_URL: "http://shop.test",
       SESSION_SECRET: Buffer.alloc(32).toString("base64"),
       REDIS_URL: "redis://redis.test",
+      STOREFRONT_SECRET: "x".repeat(32),
     },
   },
 });

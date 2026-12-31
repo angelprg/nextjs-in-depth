@@ -2,7 +2,8 @@
 
 import { redirect } from "next/navigation";
 import { z } from "zod";
-import { request } from "@/shared/shop-api/request";
+import { clientAddress } from "@/shared/client-address";
+import { requestAs } from "@/shared/shop-api/request";
 import { messageFor } from "@/shared/shop-api/result";
 import { ownAddress } from "./own-address";
 import { startSession } from "./session";
@@ -24,7 +25,9 @@ export async function logIn(_previous: LoginState, form: FormData): Promise<Logi
   if (!input.success) return { error: "Please write your email address and your password." };
 
   const { email, password, next } = input.data;
-  const result = await request("POST /auth/token", { body: { username: email, password } });
+  const result = await requestAs({ clientAddress: await clientAddress() }, "POST /auth/token", {
+    body: { username: email, password },
+  });
   if (!result.ok) {
     const { problem } = result;
     // Here, "not logged in" means that the address or the password is wrong.

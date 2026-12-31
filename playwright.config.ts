@@ -32,7 +32,12 @@ export default defineConfig({
   // Tests what visitors get, and not the development server. The second one starts when
   // the first one answers, so it finds a finished build.
   webServer: [
-    { command: "pnpm build && pnpm start --port 3100", url: address },
+    {
+      command: "pnpm build && pnpm start --port 3100",
+      url: address,
+      // The tests are the server in front of ours, and tell us who the visitor is.
+      env: { TRUSTED_PROXIES: "1" },
+    },
     {
       command: "pnpm start --port 3101",
       url: addressWithoutApi,
