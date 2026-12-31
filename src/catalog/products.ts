@@ -64,7 +64,14 @@ export const findProduct = cache(async (slug: string): Promise<Product | undefin
 });
 
 /** From the words of the shop API to ours. This is the only place that knows both. */
-function toProduct({ id, slug, name, description, category, variants }: ProductRead): Product {
+export function toProduct({
+  id,
+  slug,
+  name,
+  description,
+  category,
+  variants,
+}: ProductRead): Product {
   return {
     id: id as ProductId,
     slug,
