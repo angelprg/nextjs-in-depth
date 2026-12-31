@@ -257,6 +257,12 @@ GitHub Actions runs the same checks and the tests on every pull request. A secon
 | [40: Login limit behind a server](https://github.com/angelprg/nextjs-in-depth/pull/40) | `40-login-limit-behind-a-server` | **Problem:** a stranger can lock the owner out |
 | [41: Client address](https://github.com/angelprg/nextjs-in-depth/pull/41) | `41-client-address` | Which address in a header is true, and why it depends on the installation |
 
+### 6. Cart and orders (MVP)
+
+| Pull request | Branch | What it teaches |
+|---|---|---|
+| [42: Cart page](https://github.com/angelprg/nextjs-in-depth/pull/42) | `42-cart-page` | Pages that mix shared and personal content |
+
 ## License
 
 [MIT](LICENSE)
