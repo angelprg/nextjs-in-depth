@@ -41,18 +41,12 @@ export async function addToCart(_previous: AddState, form: FormData): Promise<Ad
   return { message: "In your cart." };
 }
 
-const Change = z.object({
-  variantId: z.uuid(),
-  // A form only knows texts.
-  quantity: z.coerce.number().int().min(0),
-});
+const Change = z.object({ variantId: z.uuid(), quantity: z.number().int().min(0) });
 
 /** Sets the quantity of a line. With 0, the line disappears. Returns a message on failure. */
-export async function changeQuantity(
-  _previous: string | undefined,
-  form: FormData,
-): Promise<string | undefined> {
-  const { variantId, quantity } = Change.parse(Object.fromEntries(form));
+export async function changeQuantity(change: z.infer<typeof Change>): Promise<string | undefined> {
+  // The type is only a promise. This function has a public address, like every action.
+  const { variantId, quantity } = Change.parse(change);
 
   const path = { variant_id: variantId };
   const result =
