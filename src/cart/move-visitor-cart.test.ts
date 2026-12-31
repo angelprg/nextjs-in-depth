@@ -58,8 +58,7 @@ it("moves everything, and leaves the cart of the visitor empty", async () => {
   expect(visitor.items).toEqual([]);
 });
 
-// TODO: step 47 repairs this.
-it.fails("counts nothing twice if the first attempt breaks off", async () => {
+it("counts nothing twice if the first attempt breaks off", async () => {
   visitor.items = [item("shirt", 2), item("coat", 1)];
 
   connection.changesLeft = 1;
@@ -68,4 +67,12 @@ it.fails("counts nothing twice if the first attempt breaks off", async () => {
   await moveVisitorCart();
 
   expect(Object.fromEntries(account)).toEqual({ shirt: 2, coat: 1 });
+});
+
+it("takes the higher quantity if both carts have the same variant", async () => {
+  account.set("shirt", 3).set("coat", 1);
+  visitor.items = [item("shirt", 2), item("coat", 4)];
+  await moveVisitorCart();
+
+  expect(Object.fromEntries(account)).toEqual({ shirt: 3, coat: 4 });
 });

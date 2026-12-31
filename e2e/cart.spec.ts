@@ -123,3 +123,24 @@ test("the cart goes back if the change did not arrive", async ({ page, request }
   await expect(page.getByText("Nothing has changed.")).toBeVisible();
   await expect(page.getByText("Total €109.00")).toBeVisible();
 });
+
+test("a cart that did not move at the login moves with the next change", async ({
+  page,
+  context,
+  request,
+}) => {
+  await page.goto("/login?next=/products/wool-midi-dress");
+  await logIn(page, await createCustomer(request));
+  await expect(page).toHaveURL("/products/wool-midi-dress");
+
+  // As if the shop API had not answered during the login: the cookie is still there.
+  const found = await request.get("http://localhost:8000/products/by-slug/linen-midi-dress");
+  const { variants } = (await found.json()) as { variants: { id: string }[] };
+  const left = [{ variantId: variants[0]?.id, slug: "linen-midi-dress", quantity: 2 }];
+  const value = encodeURIComponent(JSON.stringify(left));
+  await context.addCookies([{ name: "cart", value, url: "http://localhost:3100" }]);
+
+  await page.getByText("M", { exact: true }).click();
+  await page.getByRole("button", { name: "Add to cart" }).click();
+  await expect(page.getByRole("link", { name: "Cart (3)" })).toBeVisible();
+});

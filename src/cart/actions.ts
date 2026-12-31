@@ -4,7 +4,7 @@ import { refresh } from "next/cache";
 import { z } from "zod";
 import type { VariantId } from "@/shared/brand";
 import { messageFor, type Problem } from "@/shared/shop-api/result";
-import { cartStore } from "./store";
+import { cartForChange } from "./store";
 
 export interface AddState {
   message?: string;
@@ -20,7 +20,7 @@ export async function addToCart(_previous: AddState, form: FormData): Promise<Ad
   const input = Addition.safeParse(Object.fromEntries(form));
   if (!input.success) return { message: "Please choose a size first.", isError: true };
 
-  const store = await cartStore();
+  const store = await cartForChange();
   const result = await store.add({ ...input.data, quantity: 1 });
   if (!result.ok) return { message: explain(result.problem), isError: true };
 
@@ -45,7 +45,7 @@ const Change = z.object({
 export async function changeQuantity(change: z.input<typeof Change>): Promise<string | undefined> {
   // The type is only a promise. This function has a public address, like every action.
   const { variantId, quantity } = Change.parse(change);
-  const store = await cartStore();
+  const store = await cartForChange();
   const result = await store.setQuantity(variantId, quantity);
 
   // Also after a failure: the page may be older than the cart.
