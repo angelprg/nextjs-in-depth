@@ -8,6 +8,7 @@ vi.mock("server-only", () => ({}));
 const GOOD = {
   SHOP_API_URL: "http://localhost:8000",
   SESSION_SECRET: Buffer.alloc(32).toString("base64"),
+  REDIS_URL: "redis://localhost:6379/4",
 };
 
 it("reads the address of the shop API", () => {
