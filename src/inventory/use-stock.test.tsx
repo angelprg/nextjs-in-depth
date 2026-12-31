@@ -2,7 +2,9 @@
 import { act, cleanup, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import type { VariantId } from "@/shared/brand";
-import { STOCK_INTERVAL_MS, useStock } from "./use-stock";
+import { QueryProvider } from "@/shared/query-provider";
+import { STOCK_INTERVAL_MS } from "./stock-query";
+import { useStock } from "./use-stock";
 
 const M = "m" as VariantId;
 const L = "l" as VariantId;
@@ -30,32 +32,33 @@ afterEach(() => {
 });
 
 it("shows the number, and later the new one", async () => {
-  render(<Stock of={M} />);
+  render(<Stock of={M} />, { wrapper: QueryProvider });
   await pass(0);
   expect(screen.getByRole("status").textContent).toBe("7");
 
   fetchMock.mockImplementation(() => answer(6));
-  await pass(STOCK_INTERVAL_MS);
+  // A little more, because React Query collects news before it tells the components.
+  await pass(STOCK_INTERVAL_MS + 10);
   expect(screen.getByRole("status").textContent).toBe("6");
 });
 
-// TODO: step 53 repairs these three.
-it.fails("asks once if two components need the same number", async () => {
+it("asks once if two components need the same number", async () => {
   render(
     <>
       <Stock of={M} />
       <Stock of={M} />
     </>,
+    { wrapper: QueryProvider },
   );
   await pass(0);
   expect(fetchMock).toHaveBeenCalledTimes(1);
 });
 
-it.fails("ignores a late answer about another variant", async () => {
+it("ignores a late answer about another variant", async () => {
   const late = Promise.withResolvers<Response>();
   fetchMock.mockImplementation((address) => (address.endsWith(M) ? late.promise : answer(3)));
 
-  const { rerender } = render(<Stock of={M} />);
+  const { rerender } = render(<Stock of={M} />, { wrapper: QueryProvider });
   rerender(<Stock of={L} />);
   await pass(0);
   late.resolve(Response.json(7));
@@ -64,8 +67,8 @@ it.fails("ignores a late answer about another variant", async () => {
   expect(screen.getByRole("status").textContent).toBe("3");
 });
 
-it.fails("stops asking when nobody needs the number", async () => {
-  const { unmount } = render(<Stock of={M} />);
+it("stops asking when nobody needs the number", async () => {
+  const { unmount } = render(<Stock of={M} />, { wrapper: QueryProvider });
   await pass(0);
   unmount();
   await pass(3 * STOCK_INTERVAL_MS);
