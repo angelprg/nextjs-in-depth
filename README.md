@@ -44,12 +44,16 @@ The pull requests of a topic are stacked: each one starts from the branch before
 
 The project is one Next.js application. A Node.js process, called the Next.js server in this tutorial, turns the components in `src/app` into HTML. There are two pages, the home page and a size guide, inside one shared layout. Only the size finder also runs in the browser; everything else arrives there as finished HTML. The server refuses to start if a setting is missing or wrong.
 
+The shop API runs next to it in Docker, together with its database. `compose.yaml` takes it from its own repository, at a fixed commit. No page uses it yet.
+
 | Path | Purpose |
 |---|---|
 | `src/app/` | The pages of the shop. The folders become the addresses |
 | `src/app/globals.css` | The design tokens: colours and font |
 | `src/shared/` | Parts that belong to no single page, and the settings |
 | `src/instrumentation.ts` | Runs once when the server starts, and checks the settings |
+| `compose.yaml` | Starts the shop API |
+| `scripts/sample-data.ts` | Fills the shop with products |
 | `.env.example` | All settings, with values for a laptop |
 | `next.config.ts` | Settings of Next.js |
 | `tsconfig.json` | Settings of TypeScript |
@@ -63,7 +67,7 @@ The project is one Next.js application. A Node.js process, called the Next.js se
 
 ## Getting started
 
-You need Git, [Node.js](https://nodejs.org/en/download) 26 and [pnpm](https://pnpm.io/installation).
+You need Git, [Node.js](https://nodejs.org/en/download) 26, [pnpm](https://pnpm.io/installation) and [Docker](https://docs.docker.com/get-started/get-docker/) with Compose.
 
 ```bash
 git clone https://github.com/angelprg/nextjs-in-depth.git
@@ -84,6 +88,20 @@ Create your own settings from the example. Git ignores the copy:
 ```bash
 cp .env.example .env.local
 ```
+
+Start the shop API. The first time, this takes some minutes:
+
+```bash
+pnpm api:up
+```
+
+Fill the shop with products:
+
+```bash
+pnpm api:sample-data
+```
+
+Its documentation is at <http://localhost:8000/docs>. `pnpm api:down` stops it and keeps the data.
 
 Start the application. Changes appear in the browser as soon as you save a file:
 
@@ -131,7 +149,7 @@ Format the code:
 pnpm format
 ```
 
-GitHub Actions runs the same checks, the tests and a build on every pull request. The steps are in [`ci.yml`](.github/workflows/ci.yml).
+GitHub Actions runs the same checks, the tests and a build on every pull request, and starts the shop API. The steps are in [`ci.yml`](.github/workflows/ci.yml).
 
 ## Tutorial index
 
@@ -146,6 +164,12 @@ GitHub Actions runs the same checks, the tests and a build on every pull request
 | [05: Server and client components](https://github.com/angelprg/nextjs-in-depth/pull/5) | `05-server-and-client-components` | What runs where, what is sent to the browser, and hydration |
 | [06: Styling with Tailwind CSS](https://github.com/angelprg/nextjs-in-depth/pull/6) | `06-styling-with-tailwind` | Utility classes, design tokens and what they cost |
 | [07: Typed settings](https://github.com/angelprg/nextjs-in-depth/pull/7) | `07-typed-settings` | Checking untrusted values with Zod, failing early, and keeping server code out of the browser |
+
+### 2. Contract and API client
+
+| Pull request | Branch | What it teaches |
+|---|---|---|
+| [08: The shop API in Docker Compose](https://github.com/angelprg/nextjs-in-depth/pull/8) | `08-shop-api-in-compose` | Using another repository at a fixed commit, and creating sample data through its public API |
 
 ## License
 
