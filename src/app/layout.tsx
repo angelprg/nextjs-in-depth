@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 
+import { Suspense } from "react";
 import { QuickSearch } from "@/catalog/quick-search";
+import { AccountLinks } from "@/session/account-links";
 import { SiteFooter } from "@/shared/site-footer";
 import { SiteHeader } from "@/shared/site-header";
 import { THEME_SCRIPT } from "@/shared/theme/theme-script";
@@ -23,7 +25,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="flex min-h-dvh flex-col bg-canvas text-ink">
         <SiteHeader>
-          <QuickSearch />
+          <div className="flex flex-wrap items-center gap-4">
+            <QuickSearch />
+            {/* The rest of the page is the same for everybody, and does not wait for this. */}
+            <Suspense>
+              <AccountLinks />
+            </Suspense>
+          </div>
         </SiteHeader>
         <main className="mx-auto w-full max-w-5xl grow px-4 py-12">{children}</main>
         <SiteFooter />
