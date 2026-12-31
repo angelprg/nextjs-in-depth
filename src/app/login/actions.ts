@@ -8,7 +8,12 @@ export async function logInWithCart(_previous: LoginState, form: FormData): Prom
   const refusal = await logIn(form);
   if (refusal) return refusal;
 
-  await moveVisitorCart();
+  try {
+    await moveVisitorCart();
+  } catch (error) {
+    // The login itself was fine. The cookie is still there, and the cart tries again later.
+    console.error("Could not move the cart of a visitor", error);
+  }
   const next = form.get("next");
   redirect(ownAddress(typeof next === "string" ? next : "/"));
 }
