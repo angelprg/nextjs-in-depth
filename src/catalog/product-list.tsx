@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { addressOf, type Filters } from "./filters";
+import type { Filters } from "./filters";
+import { addressOf } from "./list-address";
 import { ProductGrid } from "./product-grid";
 import { listProducts } from "./products";
 
