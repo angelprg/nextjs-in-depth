@@ -42,14 +42,15 @@ The pull requests of a topic are stacked: each one starts from the branch before
 
 ## Architecture
 
-The project is one Next.js application. A Node.js process, called the Next.js server in this tutorial, turns the components in `src/app` into HTML. There are two pages, the home page and a size guide, inside one shared layout. Only the size finder also runs in the browser; everything else arrives there as finished HTML. The server refuses to start if a setting is missing or wrong.
+The project is one Next.js application. A Node.js process, called the Next.js server in this tutorial, turns the components in `src/app` into HTML. There are three pages inside one shared layout: the home page, the products and a size guide. The products come from the shop API and are kept for a minute. Only the size finder also runs in the browser; everything else arrives there as finished HTML. The server refuses to start if a setting is missing or wrong.
 
-The shop API runs next to it in Docker, together with its database. `compose.yaml` takes it from its own repository, at a fixed commit. No page uses it yet. Its description of itself is saved here as a contract, and the TypeScript types are generated from that. CI fails if the three no longer belong together.
+The shop API runs next to it in Docker, together with its database. `compose.yaml` takes it from its own repository, at a fixed commit. Its description of itself is saved here as a contract, and the TypeScript types are generated from that. CI fails if the three no longer belong together.
 
 | Path | Purpose |
 |---|---|
 | `src/app/` | The pages of the shop. The folders become the addresses |
 | `src/app/globals.css` | The design tokens: colours and font |
+| `src/catalog/` | Everything about products |
 | `src/shared/` | Parts that belong to no single page, and the settings |
 | `src/shared/money.ts`, `src/shared/brand.ts` | Prices and ids that cannot be mixed up |
 | `src/shared/shop-api/request.ts` | Sends every request to the shop API, and knows the type of each answer |
@@ -118,7 +119,7 @@ pnpm dev
 
 Open <http://localhost:3000>.
 
-To see what visitors would get, build the application and start the result:
+To see what visitors would get, build the application and start the result. The build needs the shop API, because it renders the products:
 
 ```bash
 pnpm build
@@ -170,7 +171,7 @@ Format the code:
 pnpm format
 ```
 
-GitHub Actions runs the same checks, the tests and a build on every pull request. A second job starts the shop API and compares it with the saved contract. The steps are in [`ci.yml`](.github/workflows/ci.yml).
+GitHub Actions runs the same checks and the tests on every pull request. A second job starts the shop API, compares it with the saved contract, and builds the application. The steps are in [`ci.yml`](.github/workflows/ci.yml).
 
 ## Tutorial index
 
@@ -195,6 +196,12 @@ GitHub Actions runs the same checks, the tests and a build on every pull request
 | [10: A generic get function](https://github.com/angelprg/nextjs-in-depth/pull/10) | `10-generic-get` | Generics, `keyof` and indexed access: the address decides the type of the answer |
 | [11: Types that compute other types](https://github.com/angelprg/nextjs-in-depth/pull/11) | `11-types-that-compute` | Mapped, conditional and template literal types, `infer`, and tests for types |
 | [12: Types that prevent mistakes](https://github.com/angelprg/nextjs-in-depth/pull/12) | `12-types-that-prevent-mistakes` | Results instead of exceptions, exhaustive checks, and branded types for ids and money |
+
+### 3. Catalog pages
+
+| Pull request | Branch | What it teaches |
+|---|---|---|
+| [13: Product list](https://github.com/angelprg/nextjs-in-depth/pull/13) | `13-product-list` | Async server components, `use cache`, and a type of our own at the border |
 
 ## License
 
