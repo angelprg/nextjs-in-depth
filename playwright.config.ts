@@ -4,6 +4,8 @@ import { defineConfig, devices } from "@playwright/test";
 const address = "http://localhost:3100";
 // The same application, but with a shop API that is not there.
 const addressWithoutApi = "http://localhost:3101";
+// Here, each access token counts as too old, so every request has to replace it.
+const addressWithOldTokens = "http://localhost:3102";
 
 export default defineConfig({
   testDir: "e2e",
@@ -37,6 +39,11 @@ export default defineConfig({
       env: { SHOP_API_URL: "http://localhost:8999" },
       // It reports each failed request, which is right, and would hide our results.
       stderr: "ignore",
+    },
+    {
+      command: "pnpm start --port 3102",
+      url: addressWithOldTokens,
+      env: { SESSION_REFRESH_BEFORE_SECONDS: String(24 * 60 * 60) },
     },
   ],
 });

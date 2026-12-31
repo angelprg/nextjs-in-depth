@@ -17,6 +17,8 @@ import type {
   ReadProductBySlugResponses,
   ReadProductData,
   ReadProductResponses,
+  RefreshData,
+  RefreshResponses,
   RegisterData,
   RegisterResponses,
   SearchProductsData,
@@ -37,6 +39,7 @@ export interface Endpoints {
   "GET /stock": { input: ReadAvailabilityData; output: ReadAvailabilityResponses };
   "GET /users/me": { input: ReadCurrentUserData; output: ReadCurrentUserResponses };
   "POST /auth/logout": { input: LogOutData; output: LogOutResponses };
+  "POST /auth/refresh": { input: RefreshData; output: RefreshResponses };
   "POST /auth/token": { input: LogInData; output: LogInResponses };
   "POST /users": { input: RegisterData; output: RegisterResponses };
 }
