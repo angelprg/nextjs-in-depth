@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { request } from "./request";
+import { request, requestWithToken } from "./request";
 import { ShopApiError } from "./result";
 
 vi.mock("server-only", () => ({}));
@@ -91,4 +91,12 @@ it("sends a login as a form, which its standard prescribes", async () => {
   // `fetch` sets the right Content-Type for this kind of body.
   expect(body).toBeInstanceOf(URLSearchParams);
   expect((body as URLSearchParams).toString()).toBe("username=ana%40example.com&password=a%26b");
+});
+
+it("sends the token of a user, and none without one", async () => {
+  await requestWithToken("abc", "GET /users/me");
+  expect(fetchMock.mock.lastCall?.[1]?.headers).toEqual({ Authorization: "Bearer abc" });
+
+  await request("GET /categories");
+  expect(fetchMock.mock.lastCall?.[1]?.headers).toEqual({});
 });

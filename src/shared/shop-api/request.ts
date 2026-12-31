@@ -21,20 +21,39 @@ interface AnyInput {
  *
  * A refusal is part of the result. If something is broken, it throws a ShopApiError.
  */
-export async function request<Name extends Endpoint>(
+export function request<Name extends Endpoint>(
   endpoint: Name,
   ...[input]: InputArguments<Name>
 ): Promise<Result<Output<Name>>> {
+  return send(endpoint, input);
+}
+
+/** The same for somebody who has logged in. Pages use `requestAsUser` of the session. */
+export function requestWithToken<Name extends Endpoint>(
+  accessToken: string,
+  endpoint: Name,
+  ...[input]: InputArguments<Name>
+): Promise<Result<Output<Name>>> {
+  return send(endpoint, input, { Authorization: `Bearer ${accessToken}` });
+}
+
+async function send<Name extends Endpoint>(
+  endpoint: Name,
+  input: AnyInput | undefined,
+  headers: Record<string, string> = {},
+): Promise<Result<Output<Name>>> {
   const [method = "GET", template = "/"] = endpoint.split(" ");
-  const { path, query, body } = (input ?? {}) as AnyInput;
+  const { path, query, body } = input ?? {};
   const { shopApiDelayMs } = readSettings();
   if (shopApiDelayMs > 0) await setTimeout(shopApiDelayMs);
 
+  const encoded = encode(endpoint, body);
   let response: Response;
   try {
     response = await fetch(addressOf(template, path, query), {
       method,
-      ...encode(endpoint, body),
+      body: encoded.body ?? null,
+      headers: { ...encoded.headers, ...headers },
       // Without a limit, a shop API that hangs would make our pages hang as well.
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });
@@ -57,7 +76,12 @@ export async function request<Name extends Endpoint>(
   return { ok: false, problem };
 }
 
-function encode(endpoint: Endpoint, body: unknown): RequestInit {
+interface Encoded {
+  headers?: Record<string, string>;
+  body?: BodyInit;
+}
+
+function encode(endpoint: Endpoint, body: unknown): Encoded {
   if (body === undefined) return {};
   // The standard OAuth2 wants a form here. Everything else is JSON.
   if (endpoint === "POST /auth/token")
