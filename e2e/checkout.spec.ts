@@ -1,5 +1,5 @@
 import { type APIRequestContext, expect, type Page, test } from "@playwright/test";
-import { createCustomer, fillCart, logIn } from "./customer";
+import { countOrders, createCustomer, fillCart, logIn } from "./customer";
 import { stockUp } from "./stock";
 
 const DRESS = { slug: "linen-midi-dress", variant: "Black / M" };
@@ -49,4 +49,37 @@ test("the shop refuses more than it has", async ({ page, request }) => {
   await page.getByRole("button", { name: "Place order" }).click();
   await expect(page.getByText("Somebody was faster.")).toBeVisible();
   await expect(page.getByRole("link", { name: "Cart (99)" })).toBeVisible();
+});
+
+/** The order reaches the shop, but the answer never reaches the browser. */
+async function orderWithoutAnswer(page: Page) {
+  await page.route("**/checkout", async (route) => {
+    await route.fetch();
+    await route.abort();
+  });
+  await page.getByRole("button", { name: "Place order" }).click();
+  await expect(page.getByRole("main").getByRole("alert")).toBeVisible();
+  await page.unroute("**/checkout");
+}
+
+// TODO: step 50 repairs both.
+test.fail("a second attempt finds the order of the first one", async ({ page, request }) => {
+  await stockUp(DRESS.slug, DRESS.variant);
+  await goToCheckout(page, request);
+  await orderWithoutAnswer(page);
+
+  await page.getByRole("button", { name: "Place order" }).click();
+  await expect(page.getByText("Thank you. We have your order.")).toBeVisible();
+});
+
+test.fail("a customer who fills the cart again does not order twice", async ({ page, request }) => {
+  await stockUp(DRESS.slug, DRESS.variant);
+  const customer = await goToCheckout(page, request);
+  await orderWithoutAnswer(page);
+
+  // In another tab, the cart is empty. So the customer thinks that everything was lost.
+  await fillCart(request, customer, DRESS);
+  await page.getByRole("button", { name: "Place order" }).click();
+  await expect(page.getByText("Thank you. We have your order.")).toBeVisible();
+  expect(await countOrders(request, customer)).toBe(1);
 });
