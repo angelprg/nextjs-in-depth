@@ -1,20 +1,18 @@
 "use client";
 
-import { usePathname } from "next/navigation";
 import { useActionState } from "react";
 import { useChosenVariant } from "@/catalog/client";
 import { Button } from "@/shared/ui/button";
 import { addToCart } from "./actions";
 
-export function AddToCart() {
+export function AddToCart({ slug }: { slug: string }) {
   const variant = useChosenVariant();
-  const here = usePathname();
   const [state, action, isPending] = useActionState(addToCart, {});
 
   return (
     <form action={action}>
       {variant && <input type="hidden" name="variantId" value={variant.id} />}
-      <input type="hidden" name="next" value={here} />
+      <input type="hidden" name="slug" value={slug} />
       <Button type="submit" disabled={isPending} className="w-full sm:w-auto">
         Add to cart
       </Button>

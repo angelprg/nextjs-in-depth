@@ -3,10 +3,15 @@
 import { useActionState } from "react";
 import { Button } from "@/shared/ui/button";
 import { TextField } from "@/shared/ui/field";
-import { logIn } from "./log-in";
+import type { LoginState } from "./log-in";
 
-/** `next` is the address where the visitor wanted to go. */
-export function LoginForm({ next = "/" }: { next?: string }) {
+interface Props {
+  action: (previous: LoginState, form: FormData) => Promise<LoginState>;
+  /** Where the visitor wanted to go. */
+  next: string;
+}
+
+export function LoginForm({ action: logIn, next }: Props) {
   const [state, action, isPending] = useActionState(logIn, {});
 
   return (

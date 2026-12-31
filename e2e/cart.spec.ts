@@ -58,13 +58,32 @@ test("the cart does not take more than 99 pieces", async ({ page, request }) => 
   await expect(page.getByRole("link", { name: "Cart (99)" })).toBeVisible();
 });
 
-test("a stranger logs in first, and comes back to the product", async ({ page, request }) => {
+test("a visitor has a cart, and takes it into the account", async ({ page, request }) => {
+  const customer = await createCustomer(request);
+  await fillCart(request, customer, { ...DRESS, variant: "Sand / L" });
+
   await page.goto(`/products/${DRESS.slug}`);
   await page.getByText("M", { exact: true }).click();
   await page.getByRole("button", { name: "Add to cart" }).click();
+  await expect(page.getByText("In your cart.")).toBeVisible();
+  await page.getByRole("link", { name: "Cart (1)" }).click();
+  await page.getByRole("button", { name: "One more" }).click();
+  await expect(page.getByRole("link", { name: "Cart (2)" })).toBeVisible();
+  await expect(page.getByText("Total €218.00")).toBeVisible();
 
-  await logIn(page, await createCustomer(request));
-  await expect(page).toHaveURL(`/products/${DRESS.slug}`);
+  await page.goto("/login?next=/cart");
+  await logIn(page, customer);
+  await expect(page.getByRole("link", { name: "Cart (3)" })).toBeVisible();
+  // Now it belongs to the account, and not to everybody who uses this browser.
+  await page.getByRole("button", { name: "Log out" }).click();
+  await expect(page.getByRole("link", { name: "Cart", exact: true })).toBeVisible();
+});
+
+test("a cookie with nonsense is an empty cart", async ({ page, context }) => {
+  const value = JSON.stringify([{ variantId: "1", slug: "x", quantity: -5 }]);
+  await context.addCookies([{ name: "cart", value, url: "http://localhost:3100" }]);
+  await page.goto("/cart");
+  await expect(page.getByText("Your cart is empty.")).toBeVisible();
 });
 
 test("the cart reacts before the shop has answered", async ({ page, request }) => {

@@ -1,18 +1,14 @@
-"use server";
-
-import { redirect } from "next/navigation";
+import "server-only";
 import { z } from "zod";
 import { clientAddress } from "@/shared/client-address";
 import { requestAs } from "@/shared/shop-api/request";
 import { messageFor } from "@/shared/shop-api/result";
-import { ownAddress } from "./own-address";
 import { startSession } from "./session";
 
 // No rules for the password. They may have been different when the account was created.
 const Login = z.object({
   email: z.string().min(1),
   password: z.string().min(1),
-  next: z.string().default("/"),
 });
 
 export interface LoginState {
@@ -20,11 +16,15 @@ export interface LoginState {
   error?: string;
 }
 
-export async function logIn(_previous: LoginState, form: FormData): Promise<LoginState> {
+/**
+ * Starts a session, or says what is wrong. This is not an action itself: what happens after a
+ * login also concerns other modules, so a page puts it together.
+ */
+export async function logIn(form: FormData): Promise<LoginState | undefined> {
   const input = Login.safeParse(Object.fromEntries(form));
   if (!input.success) return { error: "Please write your email address and your password." };
 
-  const { email, password, next } = input.data;
+  const { email, password } = input.data;
   const result = await requestAs({ clientAddress: await clientAddress() }, "POST /auth/token", {
     body: { username: email, password },
   });
@@ -36,5 +36,5 @@ export async function logIn(_previous: LoginState, form: FormData): Promise<Logi
   }
 
   await startSession(result.data);
-  redirect(ownAddress(next));
+  return undefined;
 }

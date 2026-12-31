@@ -1,6 +1,7 @@
-import { readCart } from "./cart";
 import { CartLines } from "./cart-lines";
+import { cartStore } from "./store";
 
 export async function CartView() {
-  return <CartLines saved={await readCart()} />;
+  const store = await cartStore();
+  return <CartLines saved={await store.read()} />;
 }
