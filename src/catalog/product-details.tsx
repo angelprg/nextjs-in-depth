@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
-import { priceRange } from "./price-range";
 import { findProduct } from "./products";
+import { toOptions } from "./variant-options";
+import { VariantPicker } from "./variant-picker";
 
 export async function ProductDetails({ slug }: { slug: string }) {
   const product = await findProduct(slug);
@@ -11,8 +12,8 @@ export async function ProductDetails({ slug }: { slug: string }) {
     <article className="max-w-prose">
       <p className="text-muted">{product.category?.name}</p>
       <h1 className="text-3xl font-semibold">{product.name}</h1>
-      <p className="mt-2 text-xl">{priceRange(product.variants.map(({ price }) => price))}</p>
-      <p className="mt-6">{product.description}</p>
+      <p className="mt-4">{product.description}</p>
+      <VariantPicker options={toOptions(product.variants)} />
     </article>
   );
 }
