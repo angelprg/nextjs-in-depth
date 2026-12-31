@@ -52,6 +52,8 @@ The project is one Next.js application. A Node.js process, called the Next.js se
 | `tsconfig.json` | Settings of TypeScript |
 | `eslint.config.mjs` | The rules for finding likely mistakes |
 | `prettier.config.mjs` | The layout of the code |
+| `vitest.config.ts` | Settings of the tests, which are next to the code in files named `*.test.ts` |
+| `.github/workflows/ci.yml` | The checks GitHub runs on every pull request |
 | `package.json` | Dependencies and the commands to work with the project |
 | `pnpm-lock.yaml` | The exact version of every dependency |
 | `.node-version` | The version of Node.js for this project |
@@ -92,6 +94,14 @@ pnpm build
 pnpm start
 ```
 
+Run the tests:
+
+```bash
+pnpm test
+```
+
+`pnpm test:watch` keeps running, and repeats the affected tests after each change.
+
 ### Checking the code
 
 Check the types. It first generates types for the addresses of the pages:
@@ -111,6 +121,8 @@ Format the code:
 ```bash
 pnpm format
 ```
+
+GitHub Actions runs the same checks, the tests and a build on every pull request. The steps are in [`ci.yml`](.github/workflows/ci.yml).
 
 ## Tutorial index
 
