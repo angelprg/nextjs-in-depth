@@ -11,6 +11,8 @@ import type {
   LogInResponses,
   LogOutData,
   LogOutResponses,
+  PlaceOrderData,
+  PlaceOrderResponses,
   ReadAvailabilityData,
   ReadAvailabilityResponses,
   ReadCartData,
@@ -53,6 +55,7 @@ export interface Endpoints {
   "POST /cart/items": { input: AddItemData; output: AddItemResponses };
   "PUT /cart/items/{variant_id}": { input: SetQuantityData; output: SetQuantityResponses };
   "DELETE /cart/items/{variant_id}": { input: RemoveItemData; output: RemoveItemResponses };
+  "POST /orders": { input: PlaceOrderData; output: PlaceOrderResponses };
   "POST /users": { input: RegisterData; output: RegisterResponses };
 }
 

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useOptimistic, useState } from "react";
 import { formatPrice } from "@/shared/money";
+import { Button } from "@/shared/ui/button";
 import { changeQuantity } from "./actions";
 import type { Cart, CartLine } from "./cart";
 import { QuantityControl } from "./quantity-control";
@@ -44,6 +45,11 @@ export function CartLines({ saved }: { saved: Cart }) {
             ))}
           </ul>
           <p className="mt-6 text-right text-xl font-semibold">Total {formatPrice(cart.total)}</p>
+          <p className="mt-6 text-right">
+            <Button as={Link} href="/checkout">
+              Go to checkout
+            </Button>
+          </p>
         </>
       )}
     </>

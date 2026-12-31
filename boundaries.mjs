@@ -8,6 +8,7 @@ const MODULES = {
   catalog: [],
   session: [],
   cart: ["catalog", "session"],
+  orders: ["cart", "session"],
 };
 
 const names = Object.keys(MODULES);
