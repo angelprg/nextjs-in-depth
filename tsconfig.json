@@ -6,6 +6,8 @@
 
     // Next.js turns the code into JavaScript. TypeScript only checks it.
     "noEmit": true,
+    // Node.js runs the files in scripts/ directly, and wants to know the exact file names.
+    "allowImportingTsExtensions": true,
     "module": "esnext",
     "moduleResolution": "bundler",
     "isolatedModules": true,
