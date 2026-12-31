@@ -1,0 +1,5 @@
+# Written by pnpm
+pnpm-lock.yaml
+
+# Texts. Prettier would align the tables, so that one longer cell changes every line.
+*.md

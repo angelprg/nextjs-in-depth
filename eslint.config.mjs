@@ -1,0 +1,22 @@
+import nextVitals from "eslint-config-next/core-web-vitals";
+import prettier from "eslint-config-prettier/flat";
+import { defineConfig, globalIgnores } from "eslint/config";
+import tseslint from "typescript-eslint";
+
+// Later entries win over earlier ones.
+export default defineConfig([
+  globalIgnores([".next/", "next-env.d.ts"]),
+
+  // The rules of Next.js, React, its hooks and accessibility.
+  nextVitals,
+
+  // Rules that ask the type checker, such as "this promise is never awaited".
+  {
+    files: ["**/*.ts", "**/*.tsx"],
+    extends: [tseslint.configs.strictTypeChecked, tseslint.configs.stylisticTypeChecked],
+    languageOptions: { parserOptions: { projectService: true } },
+  },
+
+  // Turns off the rules about layout, because Prettier decides that.
+  prettier,
+]);

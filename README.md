@@ -49,6 +49,8 @@ The project is one Next.js application. A Node.js process, called the Next.js se
 | `src/app/` | The pages of the shop. The folders become the addresses |
 | `next.config.ts` | Settings of Next.js |
 | `tsconfig.json` | Settings of TypeScript |
+| `eslint.config.mjs` | The rules for finding likely mistakes |
+| `prettier.config.mjs` | The layout of the code |
 | `package.json` | Dependencies and the commands to work with the project |
 | `pnpm-lock.yaml` | The exact version of every dependency |
 | `.node-version` | The version of Node.js for this project |
@@ -89,6 +91,26 @@ pnpm build
 pnpm start
 ```
 
+### Checking the code
+
+Check the types. It first generates types for the addresses of the pages:
+
+```bash
+pnpm typecheck
+```
+
+Find likely mistakes:
+
+```bash
+pnpm lint
+```
+
+Format the code:
+
+```bash
+pnpm format
+```
+
 ## Tutorial index
 
 ### 1. Foundations
@@ -96,6 +118,7 @@ pnpm start
 | Pull request | Branch | What it teaches |
 |---|---|---|
 | [01: Project setup with pnpm](https://github.com/angelprg/nextjs-in-depth/pull/1) | `01-project-setup` | What a Next.js project consists of, and lockfiles with pnpm |
+| [02: Code quality with TypeScript, ESLint and Prettier](https://github.com/angelprg/nextjs-in-depth/pull/2) | `02-code-quality` | What a type checker, a linter and a formatter each catch |
 
 ## License
 
