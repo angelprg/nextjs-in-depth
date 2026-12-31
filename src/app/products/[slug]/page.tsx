@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { AddToCart } from "@/cart";
 import { findProduct, ProductDetails } from "@/catalog";
+import { StockNotice } from "@/inventory/client";
 
 export async function generateMetadata({
   params,
@@ -23,6 +24,7 @@ export default function ProductPage({ params }: PageProps<"/products/[slug]">) {
     >
       {params.then(({ slug }) => (
         <ProductDetails slug={slug}>
+          <StockNotice />
           <AddToCart slug={slug} />
         </ProductDetails>
       ))}
