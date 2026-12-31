@@ -14,7 +14,13 @@
     "allowJs": true,
     "jsx": "react-jsx",
 
+    // `strict` is a bundle of checks. The other two are not part of it.
     "strict": true,
+    // `list[0]` may be missing, so its type says so.
+    "noUncheckedIndexedAccess": true,
+    // Types must be imported with `import type`, and disappear completely.
+    "verbatimModuleSyntax": true,
+
     "skipLibCheck": true,
     "incremental": true,
     "plugins": [{ "name": "next" }],
