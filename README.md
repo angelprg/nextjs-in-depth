@@ -118,6 +118,7 @@ pnpm format
 | Pull request | Branch | What it teaches |
 |---|---|---|
 | [01: Project setup with pnpm](https://github.com/angelprg/nextjs-in-depth/pull/1) | `01-project-setup` | What a Next.js project consists of, and lockfiles with pnpm |
+| [02: Code quality with TypeScript, ESLint and Prettier](https://github.com/angelprg/nextjs-in-depth/pull/2) | `02-code-quality` | What a type checker, a linter and a formatter each catch |
 
 ## License
 
