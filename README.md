@@ -145,6 +145,7 @@ GitHub Actions runs the same checks, the tests and a build on every pull request
 | [04: Tests and continuous integration](https://github.com/angelprg/nextjs-in-depth/pull/4) | `04-tests-and-ci` | Testing plain functions with Vitest, and checks on a clean machine for every pull request |
 | [05: Server and client components](https://github.com/angelprg/nextjs-in-depth/pull/5) | `05-server-and-client-components` | What runs where, what is sent to the browser, and hydration |
 | [06: Styling with Tailwind CSS](https://github.com/angelprg/nextjs-in-depth/pull/6) | `06-styling-with-tailwind` | Utility classes, design tokens and what they cost |
+| [07: Typed settings](https://github.com/angelprg/nextjs-in-depth/pull/7) | `07-typed-settings` | Checking untrusted values with Zod, failing early, and keeping server code out of the browser |
 
 ## License
 
