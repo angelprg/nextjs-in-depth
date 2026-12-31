@@ -304,6 +304,7 @@ GitHub Actions runs the same checks and the tests on every pull request. A secon
 | [53: React Query](https://github.com/angelprg/nextjs-in-depth/pull/53) | `53-react-query` | Query keys, freshness and shared requests |
 | [54: Data of the server and the browser](https://github.com/angelprg/nextjs-in-depth/pull/54) | `54-server-and-browser-data` | Handing server data to the browser, and choosing where data lives |
 | [55: Endless list](https://github.com/angelprg/nextjs-in-depth/pull/55) | `55-endless-list` | Infinite queries, and noticing what becomes visible |
+| [56: Live order status](https://github.com/angelprg/nextjs-in-depth/pull/56) | `56-live-order-status` | Passing a stream on, cancelling it and connecting again |
 
 ## License
 
