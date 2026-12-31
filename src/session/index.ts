@@ -3,3 +3,4 @@ export { AccountLinks } from "./account-links";
 export { currentUser, requireUser } from "./current-user";
 export { LoginForm } from "./login-form";
 export { RegistrationForm } from "./registration-form";
+export { requestAsUser } from "./request-as-user";
