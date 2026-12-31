@@ -95,6 +95,7 @@ pnpm start
 
 | Pull request | Branch | What it teaches |
 |---|---|---|
+| [01: Project setup with pnpm](https://github.com/angelprg/nextjs-in-depth/pull/1) | `01-project-setup` | What a Next.js project consists of, and lockfiles with pnpm |
 
 ## License
 
