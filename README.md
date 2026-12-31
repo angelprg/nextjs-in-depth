@@ -216,6 +216,7 @@ GitHub Actions runs the same checks and the tests on every pull request. A secon
 | Pull request | Branch | What it teaches |
 |---|---|---|
 | [13: Product list](https://github.com/angelprg/nextjs-in-depth/pull/13) | `13-product-list` | Async server components, `use cache`, and a type of our own at the border |
+| [14: End-to-end tests](https://github.com/angelprg/nextjs-in-depth/pull/14) | `14-end-to-end-tests` | Tests in a real browser, locators, and what a tool can say about accessibility |
 
 ## License
 
