@@ -11,6 +11,8 @@ import type {
   LogOutResponses,
   ReadAvailabilityData,
   ReadAvailabilityResponses,
+  ReadCartData,
+  ReadCartResponses,
   ReadCurrentUserData,
   ReadCurrentUserResponses,
   ReadProductBySlugData,
@@ -27,6 +29,7 @@ import type {
 
 /** Every part of the shop API that we use: what goes in, and what comes out. */
 export interface Endpoints {
+  "GET /cart": { input: ReadCartData; output: ReadCartResponses };
   "GET /categories": { input: ListCategoriesData; output: ListCategoriesResponses };
   "GET /products": { input: ListProductsData; output: ListProductsResponses };
   "GET /products/by-slug/{slug}": {

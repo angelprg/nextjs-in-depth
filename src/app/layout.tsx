@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { Suspense } from "react";
+import { CartLink } from "@/cart";
 import { QuickSearch } from "@/catalog";
 import { AccountLinks } from "@/session";
 import { SiteFooter } from "@/shared/site-footer";
@@ -27,6 +28,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SiteHeader>
           <div className="flex flex-wrap items-center gap-4">
             <QuickSearch />
+            <CartLink />
             {/* The rest of the page is the same for everybody, and does not wait for this. */}
             <Suspense>
               <AccountLinks />
