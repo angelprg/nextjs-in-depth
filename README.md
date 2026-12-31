@@ -253,6 +253,7 @@ GitHub Actions runs the same checks and the tests on every pull request. A secon
 | [36: Protected pages](https://github.com/angelprg/nextjs-in-depth/pull/36) | `36-protected-pages` | Why a check belongs to the data, and a door that is easy to forget |
 | [37: Token refresh](https://github.com/angelprg/nextjs-in-depth/pull/37) | `37-token-refresh` | Tokens that end early, and the moment when a cookie can still change |
 | [38: Parallel refresh](https://github.com/angelprg/nextjs-in-depth/pull/38) | `38-parallel-refresh` | **Problem:** three tabs at once end the session |
+| [39: Sessions in Redis](https://github.com/angelprg/nextjs-in-depth/pull/39) | `39-redis-sessions` | Sessions on the server, and a lock for all processes |
 
 ## License
 
