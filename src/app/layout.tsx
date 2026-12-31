@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 
+import { SiteFooter } from "@/shared/site-footer";
+import { SiteHeader } from "@/shared/site-header";
+
 export const metadata: Metadata = {
-  title: "Shop",
+  // A page that sets the title "Size guide" gets "Size guide | Shop".
+  title: { default: "Shop", template: "%s | Shop" },
   description: "A small clothing shop, built one pull request at a time.",
 };
 
@@ -9,7 +13,11 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <SiteHeader />
+        <main>{children}</main>
+        <SiteFooter />
+      </body>
     </html>
   );
 }

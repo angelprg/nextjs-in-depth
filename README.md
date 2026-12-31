@@ -42,11 +42,12 @@ The pull requests of a topic are stacked: each one starts from the branch before
 
 ## Architecture
 
-The project is one Next.js application. A Node.js process, called the Next.js server in this tutorial, turns the components in `src/app` into HTML. There is a single page.
+The project is one Next.js application. A Node.js process, called the Next.js server in this tutorial, turns the components in `src/app` into HTML. There are two pages, the home page and a size guide, inside one shared layout.
 
 | Path | Purpose |
 |---|---|
 | `src/app/` | The pages of the shop. The folders become the addresses |
+| `src/shared/` | Parts that belong to no single page |
 | `next.config.ts` | Settings of Next.js |
 | `tsconfig.json` | Settings of TypeScript |
 | `eslint.config.mjs` | The rules for finding likely mistakes |
@@ -119,6 +120,7 @@ pnpm format
 |---|---|---|
 | [01: Project setup with pnpm](https://github.com/angelprg/nextjs-in-depth/pull/1) | `01-project-setup` | What a Next.js project consists of, and lockfiles with pnpm |
 | [02: Code quality with TypeScript, ESLint and Prettier](https://github.com/angelprg/nextjs-in-depth/pull/2) | `02-code-quality` | What a type checker, a linter and a formatter each catch |
+| [03: Pages and layouts](https://github.com/angelprg/nextjs-in-depth/pull/3) | `03-pages-and-layouts` | How folders become addresses, and why a layout stays when the page changes |
 
 ## License
 
