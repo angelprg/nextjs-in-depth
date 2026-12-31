@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Suspense } from "react";
 import { requireUser } from "@/session";
+import { formatDay } from "@/shared/day";
 
 export const metadata: Metadata = { title: "Your account" };
 
@@ -11,11 +13,12 @@ export default function AccountPage() {
       <Suspense fallback={<p role="status">Loading your account</p>}>
         <Details />
       </Suspense>
+      <p className="mt-8">
+        <Link href="/orders">Your orders</Link>
+      </p>
     </>
   );
 }
-
-const day = new Intl.DateTimeFormat("en", { dateStyle: "long", timeZone: "Europe/Berlin" });
 
 async function Details() {
   // The check stands where the data is read. Whoever uses this component gets it as well.
@@ -26,7 +29,7 @@ async function Details() {
       <dt className="text-muted">Email address</dt>
       <dd>{user.email}</dd>
       <dt className="text-muted">Customer since</dt>
-      <dd>{day.format(user.createdAt)}</dd>
+      <dd>{formatDay(user.createdAt)}</dd>
       {user.role === "staff" && (
         <>
           <dt className="text-muted">Role</dt>
