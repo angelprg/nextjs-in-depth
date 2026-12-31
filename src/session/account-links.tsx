@@ -9,11 +9,14 @@ export async function AccountLinks() {
   if (!session) return <Link href="/login">Log in</Link>;
 
   return (
-    // A form and not a link: opening an address should never change anything.
-    <form action={logOut}>
-      <Button type="submit" look="secondary">
-        Log out
-      </Button>
-    </form>
+    <div className="flex items-center gap-4">
+      <Link href="/account">Account</Link>
+      {/* A form and not a link: opening an address should never change anything. */}
+      <form action={logOut}>
+        <Button type="submit" look="secondary">
+          Log out
+        </Button>
+      </form>
+    </div>
   );
 }
