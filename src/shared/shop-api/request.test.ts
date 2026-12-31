@@ -49,7 +49,7 @@ it("sends a body as JSON", async () => {
   const body = { email: "ana@example.com", password: "a long password" };
   await request("POST /users", { body });
 
-  expect(fetchMock.mock.lastCall?.[1]).toEqual({
+  expect(fetchMock.mock.lastCall?.[1]).toMatchObject({
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),

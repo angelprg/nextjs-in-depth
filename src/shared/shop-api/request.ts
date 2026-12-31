@@ -5,6 +5,8 @@ import type { Endpoint, InputArguments, Output } from "./endpoints";
 import type { Problem as ProblemBody } from "./generated";
 import { type Result, ShopApiError, toProblem } from "./result";
 
+const TIMEOUT_MS = 5000;
+
 /** The parts of a request, as the code below sees them: it works with every endpoint. */
 interface AnyInput {
   path?: Record<string, string>;
@@ -34,6 +36,8 @@ export async function request<Name extends Endpoint>(
       method,
       headers: body === undefined ? {} : { "Content-Type": "application/json" },
       body: JSON.stringify(body),
+      // Without a limit, a shop API that hangs would make our pages hang as well.
+      signal: AbortSignal.timeout(TIMEOUT_MS),
     });
   } catch (cause) {
     throw new ShopApiError(`${endpoint} did not reach the shop API`, { cause });

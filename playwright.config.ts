@@ -2,6 +2,8 @@ import { defineConfig, devices } from "@playwright/test";
 
 // Not 3000, so that `pnpm dev` can keep running.
 const address = "http://localhost:3100";
+// The same application, but with a shop API that is not there.
+const addressWithoutApi = "http://localhost:3101";
 
 export default defineConfig({
   testDir: "e2e",
@@ -10,14 +12,31 @@ export default defineConfig({
   // `test.only` is useful while writing a test, and would skip all others in CI.
   forbidOnly: !!process.env.CI,
   use: {
-    baseURL: address,
     // Records each step of a failed test: `pnpm exec playwright show-trace <file>`.
     trace: "retain-on-failure",
   },
-  projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
-  // Tests what visitors get, and not the development server.
-  webServer: {
-    command: "pnpm build && pnpm start --port 3100",
-    url: address,
-  },
+  projects: [
+    {
+      name: "shop",
+      use: { ...devices["Desktop Chrome"], baseURL: address },
+      testIgnore: "without-api.spec.ts",
+    },
+    {
+      name: "without API",
+      use: { ...devices["Desktop Chrome"], baseURL: addressWithoutApi },
+      testMatch: "without-api.spec.ts",
+    },
+  ],
+  // Tests what visitors get, and not the development server. The second one starts when
+  // the first one answers, so it finds a finished build.
+  webServer: [
+    { command: "pnpm build && pnpm start --port 3100", url: address },
+    {
+      command: "pnpm start --port 3101",
+      url: addressWithoutApi,
+      env: { SHOP_API_URL: "http://localhost:8999" },
+      // It reports each failed request, which is right, and would hide our results.
+      stderr: "ignore",
+    },
+  ],
 });
