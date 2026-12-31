@@ -194,6 +194,7 @@ GitHub Actions runs the same checks, the tests and a build on every pull request
 | [09: Generated types](https://github.com/angelprg/nextjs-in-depth/pull/9) | `09-generated-types` | A contract between two projects, types generated from it, and a check that they still match |
 | [10: A generic get function](https://github.com/angelprg/nextjs-in-depth/pull/10) | `10-generic-get` | Generics, `keyof` and indexed access: the address decides the type of the answer |
 | [11: Types that compute other types](https://github.com/angelprg/nextjs-in-depth/pull/11) | `11-types-that-compute` | Mapped, conditional and template literal types, `infer`, and tests for types |
+| [12: Types that prevent mistakes](https://github.com/angelprg/nextjs-in-depth/pull/12) | `12-types-that-prevent-mistakes` | Results instead of exceptions, exhaustive checks, and branded types for ids and money |
 
 ## License
 
