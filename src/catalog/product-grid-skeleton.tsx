@@ -1,5 +1,5 @@
-/** Takes the place of the list while it is loading. The same grid keeps the page still. */
-export function ProductListSkeleton({ count = 8 }: { count?: number }) {
+/** Takes the place of the products while they are loading. The same grid keeps the page still. */
+export function ProductGridSkeleton({ count = 8 }: { count?: number }) {
   return (
     <>
       <p role="status" className="sr-only">
