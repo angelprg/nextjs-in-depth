@@ -38,6 +38,8 @@ test("a customer orders a second time", async ({ page, request }) => {
   await expect(page.getByText("2 × Linen Midi Dress, Black / M")).toBeVisible();
   await page.getByRole("button", { name: "Place order" }).click();
   await expect(page.getByText("Thank you. We have your order.")).toBeVisible();
+  // This is a new order, and not a repetition of the first.
+  expect(await countOrders(request, customer)).toBe(2);
 });
 
 test("the shop refuses more than it has", async ({ page, request }) => {
@@ -62,8 +64,7 @@ async function orderWithoutAnswer(page: Page) {
   await page.unroute("**/checkout");
 }
 
-// TODO: step 50 repairs both.
-test.fail("a second attempt finds the order of the first one", async ({ page, request }) => {
+test("a second attempt finds the order of the first one", async ({ page, request }) => {
   await stockUp(DRESS.slug, DRESS.variant);
   await goToCheckout(page, request);
   await orderWithoutAnswer(page);
@@ -72,7 +73,7 @@ test.fail("a second attempt finds the order of the first one", async ({ page, re
   await expect(page.getByText("Thank you. We have your order.")).toBeVisible();
 });
 
-test.fail("a customer who fills the cart again does not order twice", async ({ page, request }) => {
+test("a customer who fills the cart again does not order twice", async ({ page, request }) => {
   await stockUp(DRESS.slug, DRESS.variant);
   const customer = await goToCheckout(page, request);
   await orderWithoutAnswer(page);
