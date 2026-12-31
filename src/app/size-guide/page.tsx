@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { SizeFinder } from "./size-finder";
 import { sizes } from "./sizes";
 
 export const metadata: Metadata = {
@@ -11,6 +12,7 @@ export default function SizeGuidePage() {
     <>
       <h1>Size guide</h1>
       <p>Measure around the widest part of your chest.</p>
+      <SizeFinder sizes={sizes} />
       <table>
         <thead>
           <tr>
