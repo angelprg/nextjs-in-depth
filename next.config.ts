@@ -6,6 +6,9 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
 
+  // Links to pages that do not exist become type errors.
+  typedRoutes: true,
+
   // `next dev` writes an AGENTS.md if a coding agent starts it. We want to know every file here.
   agentRules: false,
   experimental: { agentUpgrade: false },
