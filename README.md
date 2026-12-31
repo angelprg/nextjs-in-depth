@@ -84,6 +84,21 @@ The shop API runs next to it in Docker, together with its database. `compose.yam
 | `pnpm-lock.yaml` | The exact version of every dependency |
 | `.node-version` | The version of Node.js for this project |
 
+### Where data lives
+
+For each piece of data, take the first line that fits:
+
+| The data | Lives in | Example |
+|---|---|---|
+| Follows from other data | Nowhere. Calculate it | The total while a quantity changes |
+| Should survive a reload, or be sent to a friend | The address | Filters of the product list |
+| Comes from the shop, and is right until somebody does something | Server components, and server actions that refresh the page | Products, cart, orders |
+| Comes from the shop, and changes while somebody looks at it | React Query, filled by the server | Stock |
+| Belongs to one component | `useState`, or `useReducer` for several steps | An open dialog, the checkout |
+| Belongs to components that stand inside of each other | A context | The chosen variant |
+
+There is no global store, such as Redux or Zustand, because nothing is left for it.
+
 ## Getting started
 
 You need Git, [Node.js](https://nodejs.org/en/download) 26, [pnpm](https://pnpm.io/installation) and [Docker](https://docs.docker.com/get-started/get-docker/) with Compose.
