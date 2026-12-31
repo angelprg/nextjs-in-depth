@@ -2,13 +2,19 @@
 
 import { useState } from "react";
 import { formatPrice } from "@/shared/money";
+import { Button } from "@/shared/ui/button";
+import { Dialog } from "@/shared/ui/dialog";
 import { priceRange } from "./price-range";
+import { SizeFinder } from "./size-guide/size-finder";
+import { sizes } from "./size-guide/sizes";
 import type { VariantOption } from "./variant-options";
 
 export function VariantPicker({ options }: { options: VariantOption[] }) {
   // Only what the visitor has chosen is state.
   const [colour, setColour] = useState(options[0]?.colour);
   const [size, setSize] = useState<string>();
+
+  const [isFindingSize, setIsFindingSize] = useState(false);
 
   // Everything else follows from it, and is calculated each time.
   const inColour = options.filter((option) => option.colour === colour);
@@ -32,6 +38,29 @@ export function VariantPicker({ options }: { options: VariantOption[] }) {
         value={chosen?.size}
         onChange={setSize}
       />
+      <Button
+        look="secondary"
+        onClick={() => {
+          setIsFindingSize(true);
+        }}
+      >
+        Find your size
+      </Button>
+      <Dialog
+        title="Find your size"
+        open={isFindingSize}
+        onClose={() => {
+          setIsFindingSize(false);
+        }}
+      >
+        <SizeFinder
+          sizes={sizes}
+          onChoose={(found) => {
+            setSize(found);
+            setIsFindingSize(false);
+          }}
+        />
+      </Dialog>
     </div>
   );
 }

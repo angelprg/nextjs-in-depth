@@ -237,6 +237,7 @@ GitHub Actions runs the same checks and the tests on every pull request. A secon
 |---|---|---|
 | [26: Button and links](https://github.com/angelprg/nextjs-in-depth/pull/26) | `26-button-and-links` | Props of real elements, `ref` as a prop, and a component that can take several forms |
 | [27: Form fields](https://github.com/angelprg/nextjs-in-depth/pull/27) | `27-form-fields` | Controlled and uncontrolled fields, `useId`, and errors that everybody notices |
+| [28: Dialog](https://github.com/angelprg/nextjs-in-depth/pull/28) | `28-dialog` | Refs, effects with a cleanup, and the native `dialog` |
 
 ## License
 
