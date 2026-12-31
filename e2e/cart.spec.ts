@@ -66,3 +66,41 @@ test("a stranger logs in first, and comes back to the product", async ({ page, r
   await logIn(page, await createCustomer(request));
   await expect(page).toHaveURL(`/products/${DRESS.slug}`);
 });
+
+test("the cart reacts before the shop has answered", async ({ page, request }) => {
+  const customer = await createCustomer(request);
+  await fillCart(request, customer, DRESS);
+  await page.goto("/login?next=/cart");
+  await logIn(page, customer);
+  await expect(page.getByText("Total €109.00")).toBeVisible();
+
+  // Holds the requests back, until the test opens the gate.
+  const gate = Promise.withResolvers<undefined>();
+  await page.route("**/cart", async (route) => {
+    await gate.promise;
+    await route.continue();
+  });
+  const more = page.getByRole("button", { name: "One more" });
+  await more.click();
+  await more.click();
+  await expect(page.getByText("Total €327.00")).toBeVisible();
+
+  gate.resolve(undefined);
+  // The number in the header comes from the shop API.
+  await expect(page.getByRole("link", { name: "Cart (3)" })).toBeVisible();
+  await expect(page.getByText("Total €327.00")).toBeVisible();
+});
+
+test("the cart goes back if the change did not arrive", async ({ page, request }) => {
+  const customer = await createCustomer(request);
+  await fillCart(request, customer, DRESS);
+  await page.goto("/login?next=/cart");
+  await logIn(page, customer);
+  await expect(page.getByText("Total €109.00")).toBeVisible();
+
+  await page.route("**/cart", (route) => route.abort());
+  await page.getByRole("button", { name: "Remove" }).click();
+
+  await expect(page.getByText("Nothing has changed.")).toBeVisible();
+  await expect(page.getByText("Total €109.00")).toBeVisible();
+});
