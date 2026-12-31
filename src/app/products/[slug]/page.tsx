@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { AddToCart } from "@/cart";
 import { findProduct, ProductDetails } from "@/catalog";
 
 export async function generateMetadata({
@@ -21,7 +22,9 @@ export default function ProductPage({ params }: PageProps<"/products/[slug]">) {
       }
     >
       {params.then(({ slug }) => (
-        <ProductDetails slug={slug} />
+        <ProductDetails slug={slug}>
+          <AddToCart />
+        </ProductDetails>
       ))}
     </Suspense>
   );
