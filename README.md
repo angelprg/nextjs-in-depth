@@ -300,6 +300,7 @@ GitHub Actions runs the same checks and the tests on every pull request. A secon
 |---|---|---|
 | [52: Polling by hand](https://github.com/angelprg/nextjs-in-depth/pull/52) | `52-polling-by-hand` | **Problem:** duplicate requests, stale answers and forgotten timers |
 | [53: React Query](https://github.com/angelprg/nextjs-in-depth/pull/53) | `53-react-query` | Query keys, freshness and shared requests |
+| [54: Data of the server and the browser](https://github.com/angelprg/nextjs-in-depth/pull/54) | `54-server-and-browser-data` | Handing server data to the browser, and choosing where data lives |
 
 ## License
 
