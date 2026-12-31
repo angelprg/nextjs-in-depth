@@ -18,3 +18,10 @@ for (const slug of ["no-such-product", "Not%20a%20slug"]) {
     await expect(page.locator('meta[name="robots"][content="noindex"]').first()).toBeAttached();
   });
 }
+
+test("the price follows the chosen variant", async ({ page }) => {
+  await page.goto("/products/wool-midi-dress");
+  await page.getByText("XL", { exact: true }).click();
+
+  await expect(page.getByText("€114.00")).toBeVisible();
+});
