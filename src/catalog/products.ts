@@ -22,8 +22,13 @@ export interface Product {
   variants: Variant[];
 }
 
+/** A product in a list, with everything that its card shows. */
+export interface ListedProduct extends Product {
+  image: string | undefined;
+}
+
 export interface ProductPage {
-  products: Product[];
+  products: ListedProduct[];
   /** Where the next page starts, if there is one. */
   nextCursor: string | undefined;
 }
@@ -52,7 +57,13 @@ export async function listProducts({
   }
 
   const page = dataOf(result);
-  return { products: page.items.map(toProduct), nextCursor: page.next_cursor ?? undefined };
+  return {
+    products: page.items.map((item) => ({
+      ...toProduct(item),
+      image: item.image_url ?? undefined,
+    })),
+    nextCursor: page.next_cursor ?? undefined,
+  };
 }
 
 /** Returns undefined if there is no such product. */
