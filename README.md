@@ -1,1 +1,101 @@
-# nextjs-in-depth
+# Next.js in depth: a storefront, one pull request at a time
+
+## Overview
+
+This repository builds the storefront of an online clothing shop from an empty folder and explains every step. It is a tutorial first and a product second: the code is written the way a production project of this size would be, but clarity for the reader wins over speed and number of features.
+
+It is the second half of a pair. The shop itself, with its catalog, stock, carts and orders, is the API built in [FastAPI in depth](https://github.com/angelprg/fast-api-in-depth). This project will give it a face: pages where customers browse and order, and a staff area where the shop is run. You can follow it without having read the first one.
+
+You read the tutorial through its **pull requests**. Each one adds a single concept, and its description explains the theory, the code and the alternatives.
+
+## What you will learn
+
+- Next.js with the App Router: server components, streaming, server actions and caching
+- Modern React: Suspense, transitions, optimistic updates and the React Compiler
+- Component design: compound components, headless hooks and accessibility
+- Advanced TypeScript: types that prevent mistakes, and types that compute other types
+- Sessions, token refresh and what must never reach the browser
+- React Query, and when it is worth having
+- Testing with Vitest, and with Playwright against the real API
+- Performance, browser security, tracing and safe updates
+
+**You should already know** modern JavaScript, the basics of React (components, props, state and effects), everyday TypeScript, HTTP and Git. These are used without explanation. Everything newer or deeper is explained the first time it appears.
+
+## How to follow the tutorial
+
+Every step has a number, a branch and a pull request with the same content. Branches are never deleted, so you can always return to any step.
+
+1. Open the first pull request in the [tutorial index](#tutorial-index) and read its **Goal** and **Concepts**.
+2. Check out its branch to have the project exactly as it was at that step:
+
+   ```bash
+   git switch 01-project-setup
+   ```
+
+3. Follow the **Walkthrough** with the "Files changed" tab open. Reading the PR commit by commit also works, since the commits follow a logical order.
+4. Run the commands in **Try it**, then answer the questions at the end.
+5. Move on to the next number.
+
+The pull requests of a topic are stacked: each one starts from the branch before it, so its diff shows only what that step adds.
+
+[ROADMAP.md](ROADMAP.md) lists all the planned steps. The [design document](docs/nextjs-storefront-tutorial-design.md) records the decisions behind them.
+
+## Architecture
+
+The project is one Next.js application. A Node.js process, called the Next.js server in this tutorial, turns the components in `src/app` into HTML. There is a single page.
+
+| Path | Purpose |
+|---|---|
+| `src/app/` | The pages of the shop. The folders become the addresses |
+| `next.config.ts` | Settings of Next.js |
+| `tsconfig.json` | Settings of TypeScript |
+| `package.json` | Dependencies and the commands to work with the project |
+| `pnpm-lock.yaml` | The exact version of every dependency |
+| `.node-version` | The version of Node.js for this project |
+
+## Getting started
+
+You need Git, [Node.js](https://nodejs.org/en/download) 26 and [pnpm](https://pnpm.io/installation).
+
+```bash
+git clone https://github.com/angelprg/nextjs-in-depth.git
+```
+
+```bash
+cd nextjs-in-depth
+```
+
+Install the dependencies:
+
+```bash
+pnpm install
+```
+
+Start the application. Changes appear in the browser as soon as you save a file:
+
+```bash
+pnpm dev
+```
+
+Open <http://localhost:3000>.
+
+To see what visitors would get, build the application and start the result:
+
+```bash
+pnpm build
+```
+
+```bash
+pnpm start
+```
+
+## Tutorial index
+
+### 1. Foundations
+
+| Pull request | Branch | What it teaches |
+|---|---|---|
+
+## License
+
+[MIT](LICENSE)
