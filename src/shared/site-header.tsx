@@ -7,6 +7,9 @@ export function SiteHeader() {
         <Link href="/" className="text-lg font-semibold text-ink no-underline">
           Shop
         </Link>
+        <Link href="/products" className="text-muted no-underline hover:text-ink">
+          Products
+        </Link>
         <Link href="/size-guide" className="text-muted no-underline hover:text-ink">
           Size guide
         </Link>
