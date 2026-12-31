@@ -52,6 +52,8 @@ The project is one Next.js application. A Node.js process, called the Next.js se
 | `tsconfig.json` | Settings of TypeScript |
 | `eslint.config.mjs` | The rules for finding likely mistakes |
 | `prettier.config.mjs` | The layout of the code |
+| `vitest.config.ts` | Settings of the tests, which are next to the code in files named `*.test.ts` |
+| `.github/workflows/ci.yml` | The checks GitHub runs on every pull request |
 | `package.json` | Dependencies and the commands to work with the project |
 | `pnpm-lock.yaml` | The exact version of every dependency |
 | `.node-version` | The version of Node.js for this project |
@@ -92,6 +94,14 @@ pnpm build
 pnpm start
 ```
 
+Run the tests:
+
+```bash
+pnpm test
+```
+
+`pnpm test:watch` keeps running, and repeats the affected tests after each change.
+
 ### Checking the code
 
 Check the types. It first generates types for the addresses of the pages:
@@ -112,6 +122,8 @@ Format the code:
 pnpm format
 ```
 
+GitHub Actions runs the same checks, the tests and a build on every pull request. The steps are in [`ci.yml`](.github/workflows/ci.yml).
+
 ## Tutorial index
 
 ### 1. Foundations
@@ -121,6 +133,7 @@ pnpm format
 | [01: Project setup with pnpm](https://github.com/angelprg/nextjs-in-depth/pull/1) | `01-project-setup` | What a Next.js project consists of, and lockfiles with pnpm |
 | [02: Code quality with TypeScript, ESLint and Prettier](https://github.com/angelprg/nextjs-in-depth/pull/2) | `02-code-quality` | What a type checker, a linter and a formatter each catch |
 | [03: Pages and layouts](https://github.com/angelprg/nextjs-in-depth/pull/3) | `03-pages-and-layouts` | How folders become addresses, and why a layout stays when the page changes |
+| [04: Tests and continuous integration](https://github.com/angelprg/nextjs-in-depth/pull/4) | `04-tests-and-ci` | Testing plain functions with Vitest, and checks on a clean machine for every pull request |
 
 ## License
 
