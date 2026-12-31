@@ -3,4 +3,4 @@ name: storefront
 # The shop API with everything it needs: database, Redis, worker, mail and image storage.
 # The part after # is a commit. The API only changes here when this line changes.
 include:
-  - https://github.com/angelprg/fast-api-in-depth.git#2a0038a3af7af488d3af189dfdc9cb8cfe5fbe62
+  - https://github.com/angelprg/fast-api-in-depth.git#aaf4396290779a38c9324adb271b81ff7b5c2281

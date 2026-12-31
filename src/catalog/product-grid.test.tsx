@@ -30,7 +30,7 @@ afterEach(() => {
   fetchMock.mockClear();
 });
 
-it.fails("needs the same number of requests for any number of products", async () => {
+it("needs the same number of requests for any number of products", async () => {
   const requestsFor = async (limit: number) => {
     fetchMock.mockClear();
     const { products } = await listProducts({ limit });
