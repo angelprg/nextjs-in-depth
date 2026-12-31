@@ -218,6 +218,7 @@ GitHub Actions runs the same checks and the tests on every pull request. A secon
 | [13: Product list](https://github.com/angelprg/nextjs-in-depth/pull/13) | `13-product-list` | Async server components, `use cache`, and a type of our own at the border |
 | [14: End-to-end tests](https://github.com/angelprg/nextjs-in-depth/pull/14) | `14-end-to-end-tests` | Tests in a real browser, locators, and what a tool can say about accessibility |
 | [15: Streaming](https://github.com/angelprg/nextjs-in-depth/pull/15) | `15-streaming` | Suspense, partial prerendering, and placeholders with the right shape |
+| [16: Request waterfall](https://github.com/angelprg/nextjs-in-depth/pull/16) | `16-request-waterfall` | **Problem:** requests that wait for each other without a reason |
 
 ## License
 
