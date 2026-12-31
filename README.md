@@ -42,7 +42,7 @@ The pull requests of a topic are stacked: each one starts from the branch before
 
 ## Architecture
 
-The project is one Next.js application. A Node.js process, called the Next.js server in this tutorial, turns the components in `src/app` into HTML. The pages share one layout: the home page with the newest products, all products, a page for each product, and a size guide. Whatever is the same for everybody is rendered during the build and sent at once. The products come from the shop API for each request, and are streamed into the page when they are ready. The filters of the product list are part of its address. Only the size finder and the choice of a variant also run in the browser; everything else arrives there as finished HTML. If the shop API does not answer, only the parts that need it are replaced by a message. The server refuses to start if a setting is missing or wrong.
+The project is one Next.js application. A Node.js process, called the Next.js server in this tutorial, turns the components in `src/app` into HTML. The pages share one layout: the home page with the newest products, all products, a page for each product, a search, and a size guide. Whatever is the same for everybody is rendered during the build and sent at once. The products come from the shop API for each request, and are streamed into the page when they are ready. The filters of the product list are part of its address. Only the size finder, the search and the choice of a variant also run in the browser; everything else arrives there as finished HTML. If the shop API does not answer, only the parts that need it are replaced by a message. The server refuses to start if a setting is missing or wrong.
 
 The shop API runs next to it in Docker, together with its database. `compose.yaml` takes it from its own repository, at a fixed commit. Its description of itself is saved here as a contract, and the TypeScript types are generated from that. CI fails if the three no longer belong together.
 
@@ -50,6 +50,7 @@ The shop API runs next to it in Docker, together with its database. `compose.yam
 |---|---|
 | `src/app/` | The pages of the shop. The folders become the addresses |
 | `src/app/globals.css` | The design tokens: colours and font |
+| `src/app/api/` | Addresses for our own scripts in the browser, which cannot reach the shop API |
 | `src/catalog/` | Everything about products |
 | `src/shared/` | Parts that belong to no single page, and the settings |
 | `src/shared/money.ts`, `src/shared/brand.ts` | Prices and ids that cannot be mixed up |
@@ -224,6 +225,7 @@ GitHub Actions runs the same checks and the tests on every pull request. A secon
 | [19: Product page](https://github.com/angelprg/nextjs-in-depth/pull/19) | `19-product-page` | Dynamic routes, metadata, and why the status is 200 |
 | [20: Variant picker](https://github.com/angelprg/nextjs-in-depth/pull/20) | `20-variant-picker` | State and derived values, and why no effect is needed |
 | [21: Filters in the address](https://github.com/angelprg/nextjs-in-depth/pull/21) | `21-filters-in-the-url` | The address as state, and input that nobody can trust |
+| [22: Search while typing](https://github.com/angelprg/nextjs-in-depth/pull/22) | `22-search-while-typing` | **Problem:** an old answer replaces a new one |
 
 ## License
 
