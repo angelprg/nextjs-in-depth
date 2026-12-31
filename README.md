@@ -42,11 +42,12 @@ The pull requests of a topic are stacked: each one starts from the branch before
 
 ## Architecture
 
-The project is one Next.js application. A Node.js process, called the Next.js server in this tutorial, turns the components in `src/app` into HTML. There is a single page.
+The project is one Next.js application. A Node.js process, called the Next.js server in this tutorial, turns the components in `src/app` into HTML. There are two pages, the home page and a size guide, inside one shared layout.
 
 | Path | Purpose |
 |---|---|
 | `src/app/` | The pages of the shop. The folders become the addresses |
+| `src/shared/` | Parts that belong to no single page |
 | `next.config.ts` | Settings of Next.js |
 | `tsconfig.json` | Settings of TypeScript |
 | `eslint.config.mjs` | The rules for finding likely mistakes |
