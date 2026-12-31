@@ -187,6 +187,43 @@ export type InvalidField = {
     message: string;
 };
 
+/**
+ * ListedProduct
+ *
+ * A product in a list, with everything that a card on a website shows.
+ */
+export type ListedProduct = {
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Slug
+     */
+    slug: string;
+    /**
+     * Description
+     */
+    description: string;
+    category: CategoryRead | null;
+    /**
+     * Variants
+     */
+    variants: Array<VariantRead>;
+    /**
+     * Created At
+     */
+    created_at: string;
+    /**
+     * Image Url
+     */
+    image_url: string | null;
+};
+
 export type Name = string;
 
 /**
@@ -279,13 +316,13 @@ export type OrderWebhook = {
 };
 
 /**
- * Page[ProductRead]
+ * Page[ListedProduct]
  */
-export type PageProductRead = {
+export type PageListedProduct = {
     /**
      * Items
      */
-    items: Array<ProductRead>;
+    items: Array<ListedProduct>;
     /**
      * Next Cursor
      */
@@ -416,7 +453,7 @@ export type SearchResults = {
     /**
      * Items
      */
-    items: Array<ProductRead>;
+    items: Array<ListedProduct>;
 };
 
 export type Sku = string;
@@ -767,7 +804,7 @@ export type ListProductsResponses = {
     /**
      * Successful Response
      */
-    200: PageProductRead;
+    200: PageListedProduct;
 };
 
 export type ListProductsResponse = ListProductsResponses[keyof ListProductsResponses];
