@@ -241,6 +241,7 @@ GitHub Actions runs the same checks and the tests on every pull request. A secon
 | [29: Compound components](https://github.com/angelprg/nextjs-in-depth/pull/29) | `29-compound-components` | Components that share a context, a roving tabindex, and `Activity` |
 | [30: Headless hooks](https://github.com/angelprg/nextjs-in-depth/pull/30) | `30-headless-hooks` | Hooks that only contain behaviour, and when to take a library |
 | [31: Dark mode](https://github.com/angelprg/nextjs-in-depth/pull/31) | `31-dark-mode` | What the server cannot know, and a page without a flash |
+| [32: Image gallery](https://github.com/angelprg/nextjs-in-depth/pull/32) | `32-image-gallery` | Two pages at the same time, and a dialog with an address |
 
 ## License
 
