@@ -1,5 +1,4 @@
 import "server-only";
-import { cacheLife } from "next/cache";
 import type { ProductId, VariantId } from "@/shared/brand";
 import { type Cents, cents } from "@/shared/money";
 import type { ProductRead } from "@/shared/shop-api/generated";
@@ -22,10 +21,6 @@ export interface Product {
 
 /** The newest products. */
 export async function listProducts(): Promise<Product[]> {
-  // The answer is kept and used again for all visitors.
-  "use cache";
-  cacheLife("minutes");
-
   const page = dataOf(await request("GET /products", { query: { limit: 24 } }));
   return page.items.map(toProduct);
 }
