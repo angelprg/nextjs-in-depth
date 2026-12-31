@@ -42,7 +42,7 @@ The pull requests of a topic are stacked: each one starts from the branch before
 
 ## Architecture
 
-The project is one Next.js application. A Node.js process, called the Next.js server in this tutorial, turns the components in `src/app` into HTML. The pages share one layout: the home page with the newest products, all products, a page for each product, and a size guide. Whatever is the same for everybody is rendered during the build and sent at once. The products come from the shop API for each request, and are streamed into the page when they are ready. Only the size finder and the choice of a variant also run in the browser; everything else arrives there as finished HTML. If the shop API does not answer, only the parts that need it are replaced by a message. The server refuses to start if a setting is missing or wrong.
+The project is one Next.js application. A Node.js process, called the Next.js server in this tutorial, turns the components in `src/app` into HTML. The pages share one layout: the home page with the newest products, all products, a page for each product, and a size guide. Whatever is the same for everybody is rendered during the build and sent at once. The products come from the shop API for each request, and are streamed into the page when they are ready. The filters of the product list are part of its address. Only the size finder and the choice of a variant also run in the browser; everything else arrives there as finished HTML. If the shop API does not answer, only the parts that need it are replaced by a message. The server refuses to start if a setting is missing or wrong.
 
 The shop API runs next to it in Docker, together with its database. `compose.yaml` takes it from its own repository, at a fixed commit. Its description of itself is saved here as a contract, and the TypeScript types are generated from that. CI fails if the three no longer belong together.
 
@@ -223,6 +223,7 @@ GitHub Actions runs the same checks and the tests on every pull request. A secon
 | [18: Errors and not found](https://github.com/angelprg/nextjs-in-depth/pull/18) | `18-errors-and-not-found` | Error boundaries, time limits, and pages for what does not exist |
 | [19: Product page](https://github.com/angelprg/nextjs-in-depth/pull/19) | `19-product-page` | Dynamic routes, metadata, and why the status is 200 |
 | [20: Variant picker](https://github.com/angelprg/nextjs-in-depth/pull/20) | `20-variant-picker` | State and derived values, and why no effect is needed |
+| [21: Filters in the address](https://github.com/angelprg/nextjs-in-depth/pull/21) | `21-filters-in-the-url` | The address as state, and input that nobody can trust |
 
 ## License
 

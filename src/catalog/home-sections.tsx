@@ -1,6 +1,8 @@
+import Link from "next/link";
 import { type ReactNode, Suspense } from "react";
 import { FailureBoundary } from "@/shared/failure";
 import { listCategories } from "./categories";
+import { addressOf } from "./filters";
 import { ProductGrid } from "./product-grid";
 import { ProductGridSkeleton } from "./product-grid-skeleton";
 import { listProducts } from "./products";
@@ -36,8 +38,13 @@ async function Categories() {
     <Section title="Categories">
       <ul className="flex flex-wrap gap-3">
         {categories.map(({ slug, name }) => (
-          <li key={slug} className="rounded border border-line bg-surface px-4 py-2">
-            {name}
+          <li key={slug}>
+            <Link
+              href={addressOf({ category: slug })}
+              className="block rounded border border-line bg-surface px-4 py-2 no-underline"
+            >
+              {name}
+            </Link>
           </li>
         ))}
       </ul>
@@ -46,12 +53,13 @@ async function Categories() {
 }
 
 async function NewestProducts() {
-  return <ProductGrid products={await listProducts({ limit: 4 })} />;
+  const { products } = await listProducts({ limit: 4 });
+  return <ProductGrid products={products} />;
 }
 
 export async function NewInCategory({ slug }: { slug: string }) {
   // Both requests start before we wait for the first answer.
-  const [categories, products] = await Promise.all([
+  const [categories, { products }] = await Promise.all([
     listCategories(),
     listProducts({ category: slug, limit: 4 }),
   ]);

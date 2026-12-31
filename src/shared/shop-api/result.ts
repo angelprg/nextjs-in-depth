@@ -31,6 +31,7 @@ export function toProblem(
       return { kind: "not-found", detail };
     case 409:
       return { kind: "conflict", detail };
+    case 400:
     case 422:
       return {
         kind: "invalid",
