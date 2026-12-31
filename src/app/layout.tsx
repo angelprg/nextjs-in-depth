@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { QuickSearch } from "@/catalog/quick-search";
 import { SiteFooter } from "@/shared/site-footer";
 import { SiteHeader } from "@/shared/site-header";
 
@@ -16,7 +17,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en">
       <body className="flex min-h-dvh flex-col bg-canvas text-ink">
-        <SiteHeader />
+        <SiteHeader>
+          <QuickSearch />
+        </SiteHeader>
         <main className="mx-auto w-full max-w-5xl grow px-4 py-12">{children}</main>
         <SiteFooter />
       </body>
