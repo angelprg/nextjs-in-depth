@@ -5,7 +5,7 @@ import tseslint from "typescript-eslint";
 
 // Later entries win over earlier ones.
 export default defineConfig([
-  globalIgnores([".next/", "next-env.d.ts"]),
+  globalIgnores([".next/", "next-env.d.ts", "src/shared/shop-api/generated/"]),
 
   // The rules of Next.js, React, its hooks and accessibility.
   nextVitals,
