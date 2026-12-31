@@ -53,6 +53,7 @@ The shop API runs next to it in Docker, together with its database. `compose.yam
 | `src/app/api/` | Addresses for our own scripts in the browser, which cannot reach the shop API |
 | `src/catalog/` | Everything about products |
 | `src/shared/` | Parts that belong to no single page, and the settings |
+| `src/shared/ui/` | Our own components, such as buttons. They know nothing about a shop |
 | `src/shared/money.ts`, `src/shared/brand.ts` | Prices and ids that cannot be mixed up |
 | `src/shared/shop-api/request.ts` | Sends every request to the shop API, and knows the type of each answer |
 | `src/shared/shop-api/result.ts` | What a request returns: an answer or a problem |
@@ -229,6 +230,12 @@ GitHub Actions runs the same checks and the tests on every pull request. A secon
 | [23: Transitions](https://github.com/angelprg/nextjs-in-depth/pull/23) | `23-transitions` | `useDeferredValue`, `useTransition`, and `use` |
 | [24: One request per image](https://github.com/angelprg/nextjs-in-depth/pull/24) | `24-one-request-per-image` | **Problem:** each card of a list costs a request |
 | [25: Product images](https://github.com/angelprg/nextjs-in-depth/pull/25) | `25-product-images` | `next/image`, `sizes`, and a server that must not load everything |
+
+### 4. Component set
+
+| Pull request | Branch | What it teaches |
+|---|---|---|
+| [26: Button and links](https://github.com/angelprg/nextjs-in-depth/pull/26) | `26-button-and-links` | Props of real elements, `ref` as a prop, and a component that can take several forms |
 
 ## License
 

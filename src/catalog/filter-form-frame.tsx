@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { type ReactNode, type SubmitEvent, useTransition } from "react";
+import { Button } from "@/shared/ui/button";
 import { addressOf } from "./list-address";
 
 export function FilterFormFrame({ children }: { children: ReactNode }) {
@@ -26,9 +27,7 @@ export function FilterFormFrame({ children }: { children: ReactNode }) {
       className="mb-10 grid grid-cols-2 items-end gap-4 md:grid-cols-5"
     >
       {children}
-      <button type="submit" className="h-11 cursor-pointer rounded bg-accent px-4 text-surface">
-        {isPending ? "Loading…" : "Apply"}
-      </button>
+      <Button type="submit">{isPending ? "Loading…" : "Apply"}</Button>
     </form>
   );
 }

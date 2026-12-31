@@ -1,6 +1,7 @@
 "use client";
 
 import { catchError } from "next/error";
+import { Button } from "./ui/button";
 
 /** Says that something is broken, and offers another attempt. */
 export function Failure({ title, retry }: { title: string; retry: () => void }) {
@@ -8,13 +9,9 @@ export function Failure({ title, retry }: { title: string; retry: () => void }) 
     <div role="alert" className="rounded border border-line bg-surface p-6">
       <p className="font-medium">{title}</p>
       <p className="mt-1 text-muted">This is our fault, and usually over soon.</p>
-      <button
-        type="button"
-        onClick={retry}
-        className="mt-4 cursor-pointer rounded border border-line px-4 py-2"
-      >
+      <Button look="secondary" onClick={retry} className="mt-4">
         Try again
-      </button>
+      </Button>
     </div>
   );
 }
