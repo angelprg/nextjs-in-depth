@@ -51,6 +51,7 @@ The shop API runs next to it in Docker, together with its database. `compose.yam
 | `src/app/` | The pages of the shop. The folders become the addresses |
 | `src/app/globals.css` | The design tokens: colours and font |
 | `src/shared/` | Parts that belong to no single page, and the settings |
+| `src/shared/shop-api/get.ts` | Asks the shop API, and knows the type of each answer |
 | `src/shared/shop-api/openapi.json` | The contract: what the shop API offers |
 | `src/shared/shop-api/generated/` | Types made from the contract. Never edit them by hand |
 | `src/instrumentation.ts` | Runs once when the server starts, and checks the settings |
