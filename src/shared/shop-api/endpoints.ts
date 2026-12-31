@@ -1,6 +1,8 @@
 import type {
   AddItemData,
   AddItemResponses,
+  FollowOrderData,
+  FollowOrderResponses,
   ListCategoriesData,
   ListCategoriesResponses,
   ListImagesData,
@@ -45,6 +47,7 @@ export interface Endpoints {
   "GET /categories": { input: ListCategoriesData; output: ListCategoriesResponses };
   "GET /orders": { input: ListOrdersData; output: ListOrdersResponses };
   "GET /orders/{order_id}": { input: ReadOrderData; output: ReadOrderResponses };
+  "GET /orders/{order_id}/events": { input: FollowOrderData; output: FollowOrderResponses };
   "GET /products": { input: ListProductsData; output: ListProductsResponses };
   "GET /products/by-slug/{slug}": {
     input: ReadProductBySlugData;

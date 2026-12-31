@@ -5,4 +5,4 @@ export { logIn, type LoginState } from "./log-in";
 export { LoginForm } from "./login-form";
 export { ownAddress } from "./own-address";
 export { RegistrationForm } from "./registration-form";
-export { requestAsUser } from "./request-as-user";
+export { requestAsUser, streamAsUser } from "./request-as-user";
