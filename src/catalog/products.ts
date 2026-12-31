@@ -19,9 +19,12 @@ export interface Product {
   variants: Variant[];
 }
 
-/** The newest products. */
-export async function listProducts(): Promise<Product[]> {
-  const page = dataOf(await request("GET /products", { query: { limit: 24 } }));
+/** The newest products, of one category or of all. */
+export async function listProducts({
+  category,
+  limit = 24,
+}: { category?: string; limit?: number } = {}): Promise<Product[]> {
+  const page = dataOf(await request("GET /products", { query: { category, limit } }));
   return page.items.map(toProduct);
 }
 
