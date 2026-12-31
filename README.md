@@ -263,6 +263,7 @@ GitHub Actions runs the same checks and the tests on every pull request. A secon
 |---|---|---|
 | [42: Cart page](https://github.com/angelprg/nextjs-in-depth/pull/42) | `42-cart-page` | Pages that mix shared and personal content |
 | [43: Add to cart](https://github.com/angelprg/nextjs-in-depth/pull/43) | `43-add-to-cart` | Changing data with server actions, and refreshing the page |
+| [44: Optimistic updates](https://github.com/angelprg/nextjs-in-depth/pull/44) | `44-optimistic-updates` | `useOptimistic`, and going back after a failure |
 
 ## License
 
