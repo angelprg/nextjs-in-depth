@@ -197,6 +197,12 @@ GitHub Actions runs the same checks and the tests on every pull request. A secon
 | [11: Types that compute other types](https://github.com/angelprg/nextjs-in-depth/pull/11) | `11-types-that-compute` | Mapped, conditional and template literal types, `infer`, and tests for types |
 | [12: Types that prevent mistakes](https://github.com/angelprg/nextjs-in-depth/pull/12) | `12-types-that-prevent-mistakes` | Results instead of exceptions, exhaustive checks, and branded types for ids and money |
 
+### 3. Catalog pages
+
+| Pull request | Branch | What it teaches |
+|---|---|---|
+| [13: Product list](https://github.com/angelprg/nextjs-in-depth/pull/13) | `13-product-list` | Async server components, `use cache`, and a type of our own at the border |
+
 ## License
 
 [MIT](LICENSE)
