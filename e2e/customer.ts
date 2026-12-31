@@ -51,3 +51,11 @@ async function authorize(request: APIRequestContext, { email, password }: Custom
   const { access_token: token } = (await login.json()) as { access_token: string };
   return { Authorization: `Bearer ${token}` };
 }
+
+/** Orders what is in the cart, and returns the id of the order. */
+export async function placeOrder(request: APIRequestContext, customer: Customer): Promise<string> {
+  const headers = await authorize(request, customer);
+  const response = await request.post(`${SHOP_API}/orders`, { headers });
+  if (!response.ok()) throw new Error(await response.text());
+  return ((await response.json()) as { id: string }).id;
+}
