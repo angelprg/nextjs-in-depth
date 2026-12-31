@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-
-import { SizeFinder } from "./size-finder";
-import { sizes } from "./sizes";
+import { SizeFinder } from "@/catalog/size-guide/size-finder";
+import { sizes } from "@/catalog/size-guide/sizes";
 
 export const metadata: Metadata = {
   title: "Size guide",
@@ -11,8 +10,9 @@ export default function SizeGuidePage() {
   return (
     <>
       <h1 className="text-3xl font-semibold tracking-tight">Size guide</h1>
-      <p className="mt-4 text-muted">Measure around the widest part of your chest.</p>
-      <SizeFinder sizes={sizes} />
+      <div className="mt-8 max-w-60">
+        <SizeFinder sizes={sizes} />
+      </div>
       <table className="mt-8 w-full max-w-md text-left">
         <thead className="text-sm text-muted">
           <tr>
