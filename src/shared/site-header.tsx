@@ -10,6 +10,9 @@ export function SiteHeader() {
         <Link href="/products" className="text-muted no-underline hover:text-ink">
           Products
         </Link>
+        <Link href="/search" className="text-muted no-underline hover:text-ink">
+          Search
+        </Link>
         <Link href="/size-guide" className="text-muted no-underline hover:text-ink">
           Size guide
         </Link>
