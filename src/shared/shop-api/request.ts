@@ -28,13 +28,26 @@ export function request<Name extends Endpoint>(
   return send(endpoint, input);
 }
 
-/** The same for somebody who has logged in. Pages use `requestAsUser` of the session. */
-export function requestWithToken<Name extends Endpoint>(
-  accessToken: string,
+/** In whose name we ask. */
+export interface Caller {
+  accessToken?: string;
+  /** Where the visitor is. The shop API limits logins for each address. */
+  clientAddress?: string | undefined;
+}
+
+/** The same in the name of somebody. For a logged-in user, take `requestAsUser`. */
+export function requestAs<Name extends Endpoint>(
+  { accessToken, clientAddress }: Caller,
   endpoint: Name,
   ...[input]: InputArguments<Name>
 ): Promise<Result<Output<Name>>> {
-  return send(endpoint, input, { Authorization: `Bearer ${accessToken}` });
+  return send(endpoint, input, {
+    ...(accessToken && { Authorization: `Bearer ${accessToken}` }),
+    ...(clientAddress && {
+      "X-Client-Address": clientAddress,
+      "X-Storefront-Secret": readSettings().storefrontSecret,
+    }),
+  });
 }
 
 async function send<Name extends Endpoint>(
