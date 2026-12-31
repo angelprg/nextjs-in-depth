@@ -1,15 +1,15 @@
-import Form from "next/form";
 import { listCategories } from "./categories";
+import { FilterFormFrame } from "./filter-form-frame";
 import type { Filters } from "./filters";
 
 const FIELD = "mt-1 block h-11 w-full rounded border border-muted bg-surface px-3";
 
-/** A form that writes its fields into the address. That is what a browser does anyway. */
+/** The fields are made on the server. Only the frame around them runs in the browser. */
 export async function FilterForm({ filters }: { filters: Filters }) {
   const categories = await listCategories();
 
   return (
-    <Form action="/products" className="mb-10 grid grid-cols-2 items-end gap-4 md:grid-cols-5">
+    <FilterFormFrame>
       <label>
         Category
         <select name="category" defaultValue={filters.category ?? ""} className={FIELD}>
@@ -37,9 +37,6 @@ export async function FilterForm({ filters }: { filters: Filters }) {
         To €
         <input type="number" name="max" min={0} defaultValue={filters.max} className={FIELD} />
       </label>
-      <button type="submit" className="h-11 cursor-pointer rounded bg-accent px-4 text-surface">
-        Apply
-      </button>
-    </Form>
+    </FilterFormFrame>
   );
 }
