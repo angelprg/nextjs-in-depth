@@ -47,6 +47,7 @@ The project is one Next.js application. A Node.js process, called the Next.js se
 | Path | Purpose |
 |---|---|
 | `src/app/` | The pages of the shop. The folders become the addresses |
+| `src/app/globals.css` | The design tokens: colours and font |
 | `src/shared/` | Parts that belong to no single page |
 | `next.config.ts` | Settings of Next.js |
 | `tsconfig.json` | Settings of TypeScript |
