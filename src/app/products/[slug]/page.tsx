@@ -23,7 +23,7 @@ export default function ProductPage({ params }: PageProps<"/products/[slug]">) {
     >
       {params.then(({ slug }) => (
         <ProductDetails slug={slug}>
-          <AddToCart />
+          <AddToCart slug={slug} />
         </ProductDetails>
       ))}
     </Suspense>
