@@ -1,24 +1,31 @@
 import { type ReactNode, Suspense } from "react";
+import { FailureBoundary } from "@/shared/failure";
 import { listCategories } from "./categories";
 import { ProductGrid } from "./product-grid";
 import { ProductGridSkeleton } from "./product-grid-skeleton";
 import { listProducts } from "./products";
 
-/** Each section loads its own data, and appears as soon as it is ready. */
+/** Each section loads its own data, appears when it is ready, and fails on its own. */
 export function HomeSections() {
   return (
     <div className="mt-12 space-y-12">
-      <Suspense fallback={<Section title="Categories">Loading categories</Section>}>
-        <Categories />
-      </Suspense>
-      <Section title="New in the shop">
-        <Suspense fallback={<ProductGridSkeleton count={4} />}>
-          <NewestProducts />
+      <FailureBoundary title="We cannot show the categories.">
+        <Suspense fallback={<Section title="Categories">Loading categories</Section>}>
+          <Categories />
         </Suspense>
+      </FailureBoundary>
+      <Section title="New in the shop">
+        <FailureBoundary title="We cannot show the newest products.">
+          <Suspense fallback={<ProductGridSkeleton count={4} />}>
+            <NewestProducts />
+          </Suspense>
+        </FailureBoundary>
       </Section>
-      <Suspense fallback={<ProductGridSkeleton count={4} />}>
-        <NewInCategory slug="knitwear" />
-      </Suspense>
+      <FailureBoundary title="We cannot show the newest knitwear.">
+        <Suspense fallback={<ProductGridSkeleton count={4} />}>
+          <NewInCategory slug="knitwear" />
+        </Suspense>
+      </FailureBoundary>
     </div>
   );
 }
