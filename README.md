@@ -248,6 +248,7 @@ GitHub Actions runs the same checks and the tests on every pull request. A secon
 | Pull request | Branch | What it teaches |
 |---|---|---|
 | [33: Registration](https://github.com/angelprg/nextjs-in-depth/pull/33) | `33-registration` | Server actions, `useActionState`, and a form that works without JavaScript |
+| [34: Login](https://github.com/angelprg/nextjs-in-depth/pull/34) | `34-login` | Where tokens belong, cookies in detail, and encryption that also proves something |
 
 ## License
 
