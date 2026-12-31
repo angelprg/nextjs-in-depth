@@ -4,10 +4,15 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { request } from "@/shared/shop-api/request";
 import { messageFor } from "@/shared/shop-api/result";
+import { ownAddress } from "./own-address";
 import { startSession } from "./session";
 
 // No rules for the password. They may have been different when the account was created.
-const Login = z.object({ email: z.string().min(1), password: z.string().min(1) });
+const Login = z.object({
+  email: z.string().min(1),
+  password: z.string().min(1),
+  next: z.string().default("/"),
+});
 
 export interface LoginState {
   email?: string;
@@ -18,7 +23,7 @@ export async function logIn(_previous: LoginState, form: FormData): Promise<Logi
   const input = Login.safeParse(Object.fromEntries(form));
   if (!input.success) return { error: "Please write your email address and your password." };
 
-  const { email, password } = input.data;
+  const { email, password, next } = input.data;
   const result = await request("POST /auth/token", { body: { username: email, password } });
   if (!result.ok) {
     const { problem } = result;
@@ -28,5 +33,5 @@ export async function logIn(_previous: LoginState, form: FormData): Promise<Logi
   }
 
   await startSession(result.data);
-  redirect("/");
+  redirect(ownAddress(next));
 }

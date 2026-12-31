@@ -11,6 +11,8 @@ import type {
   LogOutResponses,
   ReadAvailabilityData,
   ReadAvailabilityResponses,
+  ReadCurrentUserData,
+  ReadCurrentUserResponses,
   ReadProductBySlugData,
   ReadProductBySlugResponses,
   ReadProductData,
@@ -33,6 +35,7 @@ export interface Endpoints {
   "GET /products/{product_id}/images": { input: ListImagesData; output: ListImagesResponses };
   "GET /products/{product_id}": { input: ReadProductData; output: ReadProductResponses };
   "GET /stock": { input: ReadAvailabilityData; output: ReadAvailabilityResponses };
+  "GET /users/me": { input: ReadCurrentUserData; output: ReadCurrentUserResponses };
   "POST /auth/logout": { input: LogOutData; output: LogOutResponses };
   "POST /auth/token": { input: LogInData; output: LogInResponses };
   "POST /users": { input: RegisterData; output: RegisterResponses };
