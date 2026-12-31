@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { CartLink } from "@/cart";
 import { QuickSearch } from "@/catalog";
 import { AccountLinks } from "@/session";
+import { QueryProvider } from "@/shared/query-provider";
 import { SiteFooter } from "@/shared/site-footer";
 import { SiteHeader } from "@/shared/site-header";
 import { THEME_SCRIPT } from "@/shared/theme/theme-script";
@@ -35,7 +36,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </Suspense>
           </div>
         </SiteHeader>
-        <main className="mx-auto w-full max-w-5xl grow px-4 py-12">{children}</main>
+        <main className="mx-auto w-full max-w-5xl grow px-4 py-12">
+          <QueryProvider>{children}</QueryProvider>
+        </main>
         <SiteFooter />
       </body>
     </html>
