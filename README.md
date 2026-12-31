@@ -266,6 +266,7 @@ GitHub Actions runs the same checks and the tests on every pull request. A secon
 | [44: Optimistic updates](https://github.com/angelprg/nextjs-in-depth/pull/44) | `44-optimistic-updates` | `useOptimistic`, and going back after a failure |
 | [45: Cart for visitors](https://github.com/angelprg/nextjs-in-depth/pull/45) | `45-visitor-cart` | One interface with two implementations, and who puts modules together |
 | [46: Cart counted twice](https://github.com/angelprg/nextjs-in-depth/pull/46) | `46-cart-counted-twice` | **Problem:** a repeated login step adds items again |
+| [47: Safe cart merge](https://github.com/angelprg/nextjs-in-depth/pull/47) | `47-safe-cart-merge` | Making a change safe to repeat |
 
 ## License
 
