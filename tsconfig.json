@@ -1,0 +1,36 @@
+{
+  "compilerOptions": {
+    // What the code may use: current JavaScript and the functions of a browser.
+    "target": "ES2017",
+    "lib": ["dom", "dom.iterable", "esnext"],
+
+    // Next.js turns the code into JavaScript. TypeScript only checks it.
+    "noEmit": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "isolatedModules": true,
+    "resolveJsonModule": true,
+    "esModuleInterop": true,
+    "allowJs": true,
+    "jsx": "react-jsx",
+
+    "strict": true,
+    "skipLibCheck": true,
+    "incremental": true,
+    "plugins": [{ "name": "next" }],
+
+    // `@/shared/price` means `src/shared/price`, no matter which file imports it.
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    "**/*.mts",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts"
+  ],
+  "exclude": ["node_modules"]
+}

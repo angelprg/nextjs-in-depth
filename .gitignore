@@ -1,0 +1,15 @@
+# Recreated by `pnpm install` from pnpm-lock.yaml, so it never needs to be shared.
+node_modules/
+
+# Written by Next.js
+.next/
+next-env.d.ts
+
+# Written by TypeScript, to check faster the next time
+*.tsbuildinfo
+
+# Local settings, which may contain secrets
+.env*
+!.env.example
+
+.DS_Store
